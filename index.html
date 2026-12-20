@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SN Docs (Beta)</title>
-<meta name="build" content="2026-12-20T16:47:51+09:00">
+<meta name="build" content="2026-12-20T16:52:42+09:00">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2232%22 height=%2232%22 viewBox=%220 0 26 26%22 fill=%22none%22%3E%3Cpath d=%22M6.5 3.5h9l5 5v14a1 1 0 0 1-1 1h-13a1 1 0 0 1-1-1v-18a1 1 0 0 1 1-1z%22 fill=%22#fff%22 stroke=%22#1F2430%22 stroke-width=%221.7%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M15.5 3.5v5h5%22 stroke=%22#1F2430%22 stroke-width=%221.7%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M9 13h8M9 17h8%22 stroke=%22#8A909B%22 stroke-width=%221.5%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M8 20.5c1.5-1.4 3-1.4 4.5 0s3 1.4 4.5 0%22 stroke=%22#C4342D%22 stroke-width=%221.8%22 stroke-linecap=%22round%22/%3E%3C/svg%3E"><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png"><link rel="icon" type="image/png" sizes="192x192" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600&family=IBM+Plex+Sans+KR:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
@@ -103,6 +103,8 @@ a{color:var(--ins)}
 .railrow .btn.small{padding:3px 6px}
 .sorts .btn.small.on{background:var(--btn);color:var(--btn-ink);border-color:var(--btn)}
 .shell.nrail .railrow{display:none}
+.railq{padding:0 12px 8px} .railq input{width:100%;box-sizing:border-box;font:inherit;font-size:calc(12.5px * var(--ui,1));border:1px solid var(--rule);border-radius:4px;padding:5px 8px;background:var(--paper);color:var(--ink)} .railq[hidden],.railmore[hidden]{display:none}
+.railmore{padding:8px 12px 14px;font-size:calc(12px * var(--ui,1))} .railmore .dim{color:var(--ink-3)}
 .railhead h2{margin:0;padding-top:4px}
 .railbtns{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
 .railbtns .btn.small,.railbtns .fold{margin:0}
@@ -660,7 +662,9 @@ body.area-mode .page{touch-action:none}
     <div class="railhead"><h2 id="railTitle"><span class="t">목록</span></h2><div class="railbtns"><button class="fold" id="btnRail" title="목록 접기/펼치기" aria-label="목록 접기/펼치기"><svg class="chev" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 1.5 4.5 6 9 10.5"/><path d="M5.5 1.5 1 6l4.5 4.5"/></svg> 접기</button></div></div>
     <div class="railrow"><span class="sorts"><button class="btn small" id="sortDate" title="날짜순 · 누르면 최신↔오래된">최신순</button><button class="btn small" id="sortName" title="이름순 · 누르면 AZ↔ZA">이름 AZ</button></span><button class="btn small" id="btnSel" hidden>다수 선택</button></div>
     <div class="selbar" id="selBar" hidden><button class="btn small danger" id="selDel">선택 삭제 (0)</button><button class="btn small" id="selAll">전체</button></div>
+    <div class="railrow railq" id="listQWrap" hidden><input id="listQ" type="search" placeholder="제목, 의뢰인으로 찾기" autocomplete="off" aria-label="목록에서 찾기"></div>
     <ul class="cases" id="caseList"></ul>
+    <div class="railmore" id="caseMore" hidden></div>
     <div class="empty" id="caseEmpty" hidden>아직 문서가 없습니다. 「새 퇴고」로 시작하세요.</div>
   </aside>
   <main id="main"></main>
@@ -722,9 +726,15 @@ const isText = c => c && !isPdf(c);
 
 // ══════════════ 목록/라우팅 ══════════════
 function caseCount(c){ if (!c.loaded) return c.n||0; return (c.marks||[]).length; }
+// 목록 찾기와 나눠 보기(2026-12-20): 제목, 의뢰인에서 찾는다(띄어쓰기, 대소문자 무시). 찾는 중이 아니면 30건씩 보이고 아래 「더 보기」.
+// 찾기 칸은 볼 수 있는 문서가 8건 넘을 때만 보인다. 연 문서는 30건 밖이어도 보이게 늘린다
+let listQ='', listLimit=30; const LIST_PAGE=30;
+const normQ = t => String(t||'').toLowerCase().replace(/\s+/g,'');
+function listedCases(){ const q=normQ(listQ); const vis=cases.filter(canSee); return q ? vis.filter(c=>normQ(c.title).includes(q) || normQ(c.client).includes(q)) : vis; }
 function renderList(){
   const ul=$('#caseList'); ul.innerHTML=''; tmark('목록 그리기');
-  $('#caseEmpty').hidden = cases.filter(canSee).length>0;
+  const nVis=cases.filter(canSee).length; $('#caseEmpty').hidden = nVis>0;
+  { const qw=$('#listQWrap'); if (qw) qw.hidden = nVis<=8 && !listQ; }
   const when = c => c.ts || c.date || '';
   const byName = (a,b)=>(a.title||'').localeCompare(b.title||'','ko');
   const byDate = (a,b)=>when(a).localeCompare(when(b)) || (a.id||'').localeCompare(b.id||'');
@@ -732,7 +742,9 @@ function renderList(){
   const sd=$('#sortDate'), sn=$('#sortName');
   if (sd){ sd.textContent = sortMode==='old' ? '오래된순' : '최신순'; sd.classList.toggle('on', sortMode==='new'||sortMode==='old'); }
   if (sn){ sn.textContent = sortMode==='nameDesc' ? '이름 ZA' : '이름 AZ'; sn.classList.toggle('on', sortMode==='nameAsc'||sortMode==='nameDesc'); }
-  [...cases].filter(canSee).sort(cmp).forEach(c=>{
+  const rows=listedCases().sort(cmp); let lim=listQ ? rows.length : Math.max(LIST_PAGE, listLimit);
+  { const oi=rows.findIndex(c=>c.id===view.id); if (oi>=lim) lim=oi+1; }
+  rows.slice(0, lim).forEach(c=>{
     const li=document.createElement('li'); li.className = (view.mode==='case' && view.id===c.id) ? 'on' : ''; li.title = [c.title||'', c.owner ? '올린 사람: '+userLabel('', c.owner) : ''].filter(Boolean).join('\n'); li.dataset.id=c.id;
     if (selMode) li.classList.add('sel');
     li.innerHTML = (selMode ? `<input type="checkbox" class="ck" ${selIds.has(c.id)?'checked':''}>` : '') + (artifactNs && !selMode ? `<button class="more" title="정보 수정 · 삭제">…</button>` : '') + `<span class="t">${esc(c.title||'(제목 없음)')}</span><span class="m"><span>${esc(fmtWhen(c))}</span><span class="chip ${isPdf(c)?'pdf':''}">${isPdf(c)?'PDF':(c.type==='word'?'Word':(isHtmlDoc(c)?'HTML':'텍스트'))}</span>${(c.ver||1)>1?`<span class="chip ver" title="버전 ${c.ver}개">v${c.ver}</span>`:''}${c.lock?'<span title="문서 비밀번호 있음">🔒</span>':''}<span>${fmtN(caseCount(c))}곳</span></span>`;
@@ -750,6 +762,11 @@ function renderList(){
     const mb=li.querySelector('.more'); if (mb) mb.addEventListener('click', e=>{ e.stopPropagation(); showItemMenu(mb, c); });
     ul.appendChild(li);
   });
+  const mo=$('#caseMore');
+  if (mo){ const rest=rows.length-lim;
+    if (rest>0){ mo.hidden=false; mo.innerHTML=`<button class="btn small" id="listMore">${fmtN(Math.min(rest, LIST_PAGE))}건 더 보기 <span class="dim">(남은 ${fmtN(rest)}건)</span></button>`; $('#listMore').addEventListener('click', ()=>{ listLimit=lim+LIST_PAGE; renderList(); }); }
+    else if (listQ && !rows.length){ mo.hidden=false; mo.innerHTML=`<span class="dim">「${esc(listQ)}」에 맞는 문서가 없습니다</span>`; }
+    else { mo.hidden=true; mo.innerHTML=''; } }
   syncSelBar();
 }
 // ── 목록 항목 메뉴(…): 정보 수정 / 삭제 ──
@@ -5549,7 +5566,8 @@ applyTheme('');
 $('#brand').addEventListener('click', ()=>$('#btnList').click());
 $('#brand').addEventListener('keydown', e=>{ if (e.key==='Enter') $('#btnList').click(); });
 $('#btnSel').addEventListener('click', ()=>{ selMode=!selMode; lastSel=-1; if (!selMode) selIds.clear(); renderList(); });
-$('#selAll').addEventListener('click', ()=>{ if (selIds.size===cases.length) selIds.clear(); else cases.forEach(c=>selIds.add(c.id)); renderList(); });
+$('#selAll').addEventListener('click', ()=>{ const ls=listedCases(); if (ls.length && ls.every(c=>selIds.has(c.id))) ls.forEach(c=>selIds.delete(c.id)); else ls.forEach(c=>selIds.add(c.id)); renderList(); });   // 찾는 중이면 찾은 것만(안 보이는 문서까지 고르지 않게)
+{ const q=$('#listQ'); if (q){ q.addEventListener('input', ()=>{ listQ=q.value.trim(); listLimit=LIST_PAGE; renderList(); }); q.addEventListener('keydown', e=>{ if (e.key==='Escape' && q.value){ e.preventDefault(); e.stopPropagation(); q.value=''; listQ=''; renderList(); } }); } }
 $('#selDel').addEventListener('click', async ()=>{ const ids=[...selIds]; if (!ids.length) return;
   if (!(await ask(`선택한 ${fmtN(ids.length)}건을 지웁니다. 되돌릴 수 없습니다.`,'모두 지우기'))) return; selMode=false; await deleteMany(ids); });
 $('#btnPw').addEventListener('click', changePasswords);
