@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SN Docs (Beta)</title>
-<meta name="build" content="2026-10-14T23:10:45+09:00">
+<meta name="build" content="2026-12-20T16:23:00+09:00">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2232%22 height=%2232%22 viewBox=%220 0 26 26%22 fill=%22none%22%3E%3Cpath d=%22M6.5 3.5h9l5 5v14a1 1 0 0 1-1 1h-13a1 1 0 0 1-1-1v-18a1 1 0 0 1 1-1z%22 fill=%22#fff%22 stroke=%22#1F2430%22 stroke-width=%221.7%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M15.5 3.5v5h5%22 stroke=%22#1F2430%22 stroke-width=%221.7%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M9 13h8M9 17h8%22 stroke=%22#8A909B%22 stroke-width=%221.5%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M8 20.5c1.5-1.4 3-1.4 4.5 0s3 1.4 4.5 0%22 stroke=%22#C4342D%22 stroke-width=%221.8%22 stroke-linecap=%22round%22/%3E%3C/svg%3E"><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png"><link rel="icon" type="image/png" sizes="192x192" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600&family=IBM+Plex+Sans+KR:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
@@ -520,6 +520,9 @@ body.draw-mode .toast{bottom:calc(var(--inkbar-h, 60px) + 30px)}
 /* ── 토스트 ── */
 .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--btn);color:var(--btn-ink);padding:8px 14px;border-radius:4px;font-size:calc(13px * var(--ui,1));opacity:0;pointer-events:none;transition:opacity .2s;z-index:9}
 .toast.show{opacity:1}
+.nbuild{position:fixed;left:18px;bottom:18px;width:min(380px,calc(100vw - 36px));background:var(--paper);color:var(--ink);border:1px solid var(--rule);border-left:4px solid #2D5BB9;border-radius:6px;box-shadow:0 8px 24px rgba(0,0,0,.22);padding:10px 12px;z-index:41;display:none;font-size:calc(13px * var(--ui,1));line-height:1.5}
+.nbuild.show{display:block} .nbuild p{margin:0 0 8px} .nbuild .row{display:flex;gap:8px;justify-content:flex-end}
+@media (max-width:760px){ .nbuild{left:8px;right:8px;width:auto;bottom:auto;top:calc(var(--top-h, 56px) + 8px)} }
 .prog{position:fixed;right:18px;bottom:18px;width:min(360px,calc(100vw - 36px));background:var(--paper);color:var(--ink);border:1px solid var(--rule);border-radius:6px;box-shadow:0 8px 24px rgba(0,0,0,.22);padding:10px 12px;z-index:40;opacity:0;transform:translateY(8px);pointer-events:none;transition:opacity .2s,transform .2s;font-size:calc(13px * var(--ui,1))}
 .prog.show{opacity:1;transform:none} .prog .pl{display:flex;justify-content:space-between;gap:10px;margin-bottom:6px} .prog .pt{overflow:hidden;text-overflow:ellipsis;white-space:nowrap} .prog .pp{font-family:var(--mono);color:var(--ink-2)}
 .prog .pbar{height:8px;background:var(--paper-3);border-radius:4px;overflow:hidden} .prog .pfill{height:100%;width:0;background:var(--ins);border-radius:4px;transition:width .25s}
@@ -2417,11 +2420,21 @@ async function readRemotePayload(c){
   const u=await ghRead(`docs/${c.id}.json`); if (!u) return null;
   const d=JSON.parse(td.decode(u)); let key=K;
   if (d.lock || d.uw){ key=docKeys[c.id]; if (!key) return null; }
-  try { const pl=JSON.parse(td.decode(await decB(key, ub64(d.ct)))); return {pl, ts:d.ts||''}; } catch(e){ return null; }
+  try { const pl=JSON.parse(td.decode(await decB(key, ub64(d.ct)))); return {pl, ts:d.ts||'', d}; } catch(e){ return null; }
 }
+// ── 이 판이 모르는 칸은 깃헙에 있던 값을 그대로 실어 보낸다 ──
+// 저장할 때 문서 본문(payload)·겉봉·목록 줄·새 버전 스냅샷을 아는 칸 이름으로만 새로 짓기 때문에, 옛 판을 열어 둔 창에서 저장하면
+// 그 뒤의 판이 더한 칸(선 inks, 쪽 이름 pnames 같은 것)이 통째로 빠졌다(2026-10-08 확인, 2026-12-20 고침).
+// 모르는 칸은 늘 「방금 읽은 깃헙 최신」에서 통째로 다시 받는다(합치지 않음) → 새 판이 어떤 칸을 지웠으면 여기서도 같이 사라진다.
+// ⚠ 새 칸을 더하면 아래 이름 목록에도 넣을 것. 안 넣으면 이 판은 그 칸을 「모르는 칸」으로 보고 내가 고친 값 대신 깃헙 값을 싣는다.
+const PL_KNOWN=new Set(['marks','note','pages','pnames','fromImg','inks','crop','noteSegs','noteMt','ocr','ocrAt','srcName','versions','carried','src','html','htmlSrc']);
+const OUT_KNOWN=new Set(['id','title','date','ts','type','client','n','lock','vis','owner','ver','wrap','uw','ct']);
+function extrasOf(o, known){ const x={}; if (o && typeof o==='object') for (const k of Object.keys(o)) if (!known.has(k)) x[k]=o[k]; return x; }
+function keepExtras(c, pl, d){ c._xpl=extrasOf(pl, PL_KNOWN); c._xout=extrasOf(d, OUT_KNOWN); }
 async function mergeRemote(c){
   if (!c._base) return 0;                             // 새 문서
   const r=await readRemotePayload(c); if (!r) return 0;
+  keepExtras(c, r.pl, r.d);   // 모르는 칸은 깃헙 최신으로(위 설명)
   const remote=r.pl; if (r.ts===c._baseTs) return 0;   // 내가 연 뒤로 아무도 저장 안 함
   const before=JSON.stringify(c.marks)+'|'+c.note;
   ensureMids(c); (remote.marks||[]).forEach(m=>{ if (!m.mid) m.mid=markKey(m); if (!m.mt) m.mt=0; });
@@ -4339,7 +4352,7 @@ function renderEdit(main){
     const err=m=>{ $('#editMsg').textContent=m; $('#editMsg').className='msg err'; };
     let d; const id = c.id || ('c'+Date.now().toString(36));
     // 새 버전: 지금 내용을 스냅샷으로 남긴다(PDF 원본은 저장 때 따로 올린다)
-    const snap = newVer ? {n:nextVer-1, ts:c.ts||'', type:c.type||'text', src:c.src||'', html:c.html||'', htmlSrc:c.htmlSrc||'', marks:JSON.parse(JSON.stringify(c.marks||[])), inks:JSON.parse(JSON.stringify(liveInks(c))), pnames:(c.pnames||[]).slice(), note:c.note||'', noteSegs:c.noteSegs||[], ocr:c.ocr||null, pages:c.pages||0, srcName:c.srcName||'', pdfFile: isPdf(c)?`docs/${c.id}.v${nextVer-1}.pdf.enc`:''} : null;
+    const snap = newVer ? Object.assign(JSON.parse(JSON.stringify(c._xpl||{})), {n:nextVer-1, ts:c.ts||'', type:c.type||'text', src:c.src||'', html:c.html||'', htmlSrc:c.htmlSrc||'', marks:JSON.parse(JSON.stringify(c.marks||[])), inks:JSON.parse(JSON.stringify(liveInks(c))), pnames:(c.pnames||[]).slice(), note:c.note||'', noteSegs:c.noteSegs||[], ocr:c.ocr||null, pages:c.pages||0, srcName:c.srcName||'', pdfFile: isPdf(c)?`docs/${c.id}.v${nextVer-1}.pdf.enc`:''}) : null;   // 스냅샷에도 모르는 칸(_xpl)을 같이 남긴다
     const oldPdf = newVer && isPdf(c) ? c.pdf : '';
     if (type==='pdf'){
       if (!pdfB64) return err('PDF 파일을 넣어 주세요.');
@@ -4657,6 +4670,7 @@ async function loadDoc(c){
   } else if (d.lock){ key=await docKey(c, d); if (!key) throw new Error('문서 비밀번호가 필요합니다'); c.lock=true; c._wrap=d.wrap; }
   else { c.lock=false; if (Array.isArray(d.vis)) c._legacyVis=true; }   // 옛 방식(화면 제한만) — 한 번 저장하면 봉인된다
   const payload=JSON.parse(td.decode(await decB(key, ub64(d.ct))));
+  keepExtras(c, payload, d);   // 이 판이 모르는 칸(뒤의 판이 더한 것)은 저장 때 그대로 싣는다
   Object.assign(c, {title:d.title, date:d.date, ts:d.ts||'', type:d.type||'text', client:d.client, vis:(Array.isArray(d.vis)?d.vis:null), owner:d.owner||''}, payload);
   if (!c.crop) delete c.crop;
   c.fromImg=!!payload.fromImg;
@@ -4683,6 +4697,7 @@ async function updateIndex(fn){
 }
 async function saveDoc(c, btn){
   const msg=$('#saveMsg'); if (msg){ msg.textContent='저장하는 중…'; msg.className='msg'; } if (btn) btn.disabled=true;
+  checkBuild();   // 저장할 때 새 판이 올라와 있는지도 본다(기다리지 않음 · 1분에 한 번만)
   try {
     if (!token) throw new Error('편집자만 저장할 수 있습니다');
     ensureMids(c); Prog.start('저장 준비');
@@ -4690,7 +4705,7 @@ async function saveDoc(c, btn){
     let merged=0; try { merged=await mergeRemote(c); } catch(e){ console.warn('merge', e); }
     if (merged) toast(`다른 사람이 저장한 내용 ${fmtN(merged)}건을 합쳤습니다`);
     const cleanMarks=(c.marks||[]).map(m=>{ const o=Object.assign({}, m); delete o._editing; delete o._fresh; return o; });
-    const payload = isPdf(c) ? {marks:cleanMarks, note:c.note||'', pages:c.pages||0, pnames:(c.pnames||[]), fromImg:!!c.fromImg, inks:cleanInks(c), crop:(hasCrop(c)?cropOf(c):null), noteSegs:c.noteSegs||[], noteMt:c.noteMt||0, ocr:c.ocr||null, ocrAt:c.ocrAt||'', srcName:c.srcName||'', versions:c.versions||[], carried:c.carried||[]} : {src:c.src||'', html:c.html||'', htmlSrc:c.htmlSrc||'', marks:cleanMarks, note:c.note||'', noteSegs:c.noteSegs||[], noteMt:c.noteMt||0, versions:c.versions||[], carried:c.carried||[]};
+    const payload = Object.assign({}, c._xpl||{}, isPdf(c) ? {marks:cleanMarks, note:c.note||'', pages:c.pages||0, pnames:(c.pnames||[]), fromImg:!!c.fromImg, inks:cleanInks(c), crop:(hasCrop(c)?cropOf(c):null), noteSegs:c.noteSegs||[], noteMt:c.noteMt||0, ocr:c.ocr||null, ocrAt:c.ocrAt||'', srcName:c.srcName||'', versions:c.versions||[], carried:c.carried||[]} : {src:c.src||'', html:c.html||'', htmlSrc:c.htmlSrc||'', marks:cleanMarks, note:c.note||'', noteSegs:c.noteSegs||[], noteMt:c.noteMt||0, versions:c.versions||[], carried:c.carried||[]});   // 모르는 칸(_xpl)을 먼저 깔고 아는 칸으로 덮는다
     // 문서 열쇠 정하기
     //  · 지정 없음·잠금 없음 = 사이트키 K
     //  · 지정 없음·잠금 = 문서키 Kd 를 문서 비밀번호와 편집자키 Ke 로 각각 감쌈(편집자는 비밀번호 없이 연다)
@@ -4733,8 +4748,8 @@ async function saveDoc(c, btn){
     if (c._snapPdf){ if (msg) msg.textContent='이전 버전 PDF 보관 중…'; Prog.set(0.2, '이전 버전 PDF 보관 중'); await ghWrite(c._snapPdf.file, await encB(key, b64ToBytes(c._snapPdf.b64)), `version pdf: ${c.title}`, f=>Prog.set(0.2+f*0.2, '이전 버전 PDF 보관 중')); delete c._snapPdf; }
     if (isPdf(c) && (c.pdfDirty || keyChanged)){ if (!c.pdf) throw new Error('PDF 내용이 메모리에 없습니다. 문서를 다시 열어 주세요'); if (msg) msg.textContent='PDF 올리는 중…'; const mb=(c.pdf.length*0.75/1048576).toFixed(1); Prog.set(0.4, `PDF 올리는 중 (${mb}MB)`); await ghWrite(`docs/${c.id}.pdf.enc`, await encB(key, b64ToBytes(c.pdf)), `pdf: ${c.title}`, f=>Prog.set(0.4+f*0.4, `PDF 올리는 중 (${mb}MB)`)); c.pdfDirty=false; }
     if (msg) msg.textContent='문서 저장하는 중…'; Prog.set(0.85, '문서 저장하는 중');
-    await ghWrite(`docs/${c.id}.json`, te.encode(JSON.stringify(Object.assign({}, m, c.lock?{lock:true, wrap}:{}, uw?{uw}:{}, {ct}))), `save: ${c.title}`);
-    Prog.set(0.95, '목록 갱신'); await updateIndex(list=>{ const i=list.findIndex(x=>x.id===c.id); if (i>=0) list[i]=m; else list.push(m); }); Prog.done();
+    await ghWrite(`docs/${c.id}.json`, te.encode(JSON.stringify(Object.assign({}, c._xout||{}, m, c.lock?{lock:true, wrap}:{}, uw?{uw}:{}, {ct}))), `save: ${c.title}`);   // 겉봉의 모르는 칸(_xout)도 그대로
+    Prog.set(0.95, '목록 갱신'); await updateIndex(list=>{ const i=list.findIndex(x=>x.id===c.id); if (i>=0) list[i]=Object.assign(extrasOf(list[i], OUT_KNOWN), m); else list.push(m); }); Prog.done();   // 목록 줄의 모르는 칸도 그대로
     // 합치기 기준(_base·_baseTs)은 목록 객체로 옮겨 담기 「전에」 잡는다. 정보 수정·새 버전은 사본(d)을 저장하는데,
     // 예전엔 옮겨 담은 뒤에 사본에만 기준을 잡아 목록 객체에는 저장 전의 낡은 기준이 남았다. 그 상태로 「현재 버전 삭제」를 하면
     // 되살린 옛 버전 메모가 「기준에는 있고 깃헙에는 없으니 남이 지운 것」으로 읽혀 저장하면서 전부 지워졌다(2026-10-08 재현).
@@ -5001,7 +5016,35 @@ function applyRole(){
 function showBuild(){ const m=document.querySelector('meta[name="build"]'); const v=m&&m.getAttribute('content'); const el=$('#buildAt'); if (!el||!v) return; const d=new Date(v); if (isNaN(d)) return; const z=n=>String(n).padStart(2,'0'); const wd='일월화수목금토'[d.getDay()]; const dt=`'${String(d.getFullYear()).slice(2)}/${z(d.getMonth()+1)}/${z(d.getDate())}(${wd}) ${z(d.getHours())}:${z(d.getMinutes())}:${z(d.getSeconds())}`;
   const short=`'${String(d.getFullYear()).slice(2)}/${z(d.getMonth()+1)}/${z(d.getDate())} ${z(d.getHours())}:${z(d.getMinutes())}`;
   el.innerHTML=`<span class="lg"> - 시스템 최종 업데이트 ${esc(dt)}</span><span class="sm"> ${esc(short)}</span>`; el.title='이 시스템이 마지막으로 업데이트된 시각'; }
+// ── 새 판 알림(2026-12-20): 배포 때 tools/stamp.py 가 build.json 에 배포 시각을 적는다. 이 창의 판보다 새것이 올라와 있으면 아래 왼쪽(폰은 위)에 알린다 ──
+// 옛 판 창은 새 기능이 안 보이고 화면도 옛것이라 새로고침을 권한다(저장 때 모르는 칸은 keepExtras 가 지킨다). 5분마다, 창으로 돌아올 때, 저장할 때 본다.
+// 깃헙 Pages 는 index.html 을 10분까지 묵혀 두므로 새로고침은 주소에 ?v= 를 붙여 새로 받고, 열리면 boot 가 ?v= 를 주소에서 지운다.
+const MY_BUILD=((document.querySelector('meta[name="build"]')||{}).content)||'';
+let newBuildHid='', buildChkAt=0;
+function fmtBuild(v){ const d=new Date(v); if (isNaN(d)) return v; const z=n=>String(n).padStart(2,'0'); return `'${String(d.getFullYear()).slice(2)}/${z(d.getMonth()+1)}/${z(d.getDate())}(${'일월화수목금토'[d.getDay()]}) ${z(d.getHours())}:${z(d.getMinutes())}`; }
+async function checkBuild(force){
+  if (!MY_BUILD || location.protocol==='file:') return; const t=Date.now(); if (!force && t-buildChkAt<60000) return; buildChkAt=t;
+  try { const r=await fetch('build.json?t='+t, {cache:'no-store'}); if (!r.ok) return; const j=await r.json(); const b=(j&&j.build)||'';
+    if (b && new Date(b)>new Date(MY_BUILD) && b!==newBuildHid) showNewBuild(b); } catch(e){}
+}
+function showNewBuild(b){
+  let el=$('#nbuild'); if (!el){ el=document.createElement('div'); el.id='nbuild'; el.className='nbuild'; el.setAttribute('role','status'); document.body.appendChild(el); }
+  el.innerHTML=`<p><b>SN Docs 새 판이 올라왔습니다</b> (${esc(fmtBuild(b))})<br>새로고침하면 새 판으로 바뀝니다. 저장하지 않은 고침은 먼저 저장해 주세요.</p><div class="row"><button class="btn small" data-v="later">나중에</button><button class="btn small primary" data-v="go">새로고침</button></div>`;
+  el.querySelector('[data-v="later"]').addEventListener('click', ()=>{ newBuildHid=b; el.classList.remove('show'); });   // 나중에 = 이 판은 다시 안 알림(더 새 판이 오면 또 알림)
+  el.querySelector('[data-v="go"]').addEventListener('click', reloadFresh);
+  el.classList.add('show');
+}
+function unsavedWork(){ if (view.dirty || view.draft || view.mode==='edit') return true; const c=cases.find(x=>x.id===view.id); return !!(c && (c.marks||[]).some(m=>m._editing)); }
+function reloadFresh(){
+  if (unsavedWork()){ toast('저장하지 않은 고침이 있습니다. 먼저 저장한 뒤 새로고침해 주세요'); return; }
+  const q=new URLSearchParams(location.search); q.set('v', Date.now().toString(36));
+  location.replace(location.pathname+'?'+q.toString()+location.hash);
+}
+setInterval(()=>{ if (!document.hidden) checkBuild(); }, 5*60000);
+document.addEventListener('visibilitychange', ()=>{ if (!document.hidden) checkBuild(); });
 async function boot(){
+  if (/[?&]v=/.test(location.search)){ const q=new URLSearchParams(location.search); q.delete('v'); const s=q.toString(); history.replaceState(history.state, '', location.pathname+(s?'?'+s:'')+location.hash); }   // 새 판 새로고침의 ?v= 를 주소에서 지운다
+  setTimeout(()=>checkBuild(true), 4000);
   showBuild(); tmark('시작'); try { await loadConfig(); tmark('설정 읽음'); } catch(e){ $('#main').innerHTML=`<div class="head"><p class="msg err">설정 파일을 읽지 못했습니다: ${esc((e&&e.message)||e)}</p></div>`; return; }
   let sess=null; try { sess=JSON.parse(sessionStorage.getItem('redpen.sess')||localStorage.getItem('redpen.sess')||'null'); } catch(e){}
   let spot=null;
