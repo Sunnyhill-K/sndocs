@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SN Docs (Beta)</title>
-<meta name="build" content="2026-12-20T16:34:39+09:00">
+<meta name="build" content="2026-12-20T16:47:51+09:00">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2232%22 height=%2232%22 viewBox=%220 0 26 26%22 fill=%22none%22%3E%3Cpath d=%22M6.5 3.5h9l5 5v14a1 1 0 0 1-1 1h-13a1 1 0 0 1-1-1v-18a1 1 0 0 1 1-1z%22 fill=%22#fff%22 stroke=%22#1F2430%22 stroke-width=%221.7%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M15.5 3.5v5h5%22 stroke=%22#1F2430%22 stroke-width=%221.7%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M9 13h8M9 17h8%22 stroke=%22#8A909B%22 stroke-width=%221.5%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M8 20.5c1.5-1.4 3-1.4 4.5 0s3 1.4 4.5 0%22 stroke=%22#C4342D%22 stroke-width=%221.8%22 stroke-linecap=%22round%22/%3E%3C/svg%3E"><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png"><link rel="icon" type="image/png" sizes="192x192" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600&family=IBM+Plex+Sans+KR:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
@@ -148,10 +148,14 @@ body.placing .page{cursor:crosshair} body.mkdrag,body.mkdrag .page,body.mkdrag .
 .cmp{max-width:1120px;margin:14px auto 40px;background:#fff;color:#1F2430;box-shadow:0 1px 3px rgba(0,0,0,.18),0 0 0 1px rgba(0,0,0,.06);font-family:var(--serif);font-size:calc(15.5px * var(--z,1));line-height:1.8}
 .cmp .chead{display:grid;grid-template-columns:1fr 1fr;font-family:var(--sans);font-size:12px;letter-spacing:.06em;color:var(--ink-3);border-bottom:1px solid var(--rule)} .cmp .chead div{padding:8px 14px} .cmp .chead div+div{border-left:1px solid var(--rule)}
 .crow{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px dotted #e3e5df} .crow .cl,.crow .cr{padding:6px 14px;white-space:pre-wrap;overflow-wrap:anywhere} .crow .cr{border-left:1px solid var(--rule)}
+.cpgrow{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--rule)} .cpg{padding:8px;min-width:0} .cpg+.cpg{border-left:1px solid var(--rule)} .cpg.none{background:var(--paper-2)} .cpgno{font:12px var(--sans);color:var(--ink-3);margin:0 0 4px} .cph{background:#f4f4f1}
+.cpage{position:relative;box-shadow:0 0 0 1px rgba(0,0,0,.08)} .cpage canvas{display:block;width:100%;height:auto} .cmarks{position:absolute;inset:0;pointer-events:none} .cmarks .mbox{--pz:.6}
+.cmk{position:absolute;transform:translate(-20%,-85%);font:600 10px/1 var(--mono);color:#fff;background:#C4342D;border-radius:8px;padding:2px 4px;pointer-events:auto;cursor:default} .cmk.memo{background:#2E7D4F} .cmk.rep{background:#B8860B} .cmk.done,.cmarks .mbox.done{opacity:.45}
+.notes-title .nrate{font-weight:700;color:var(--memo);letter-spacing:0;text-transform:none;margin-left:2px}
 .crow.eq{color:#6b7280} .crow.del .cl{background:var(--del-bg)} .crow.ins .cr{background:var(--ins-bg)} .crow.mod .cl,.crow.mod .cr{background:#FFFBEA}
 .crow del{color:var(--del);background:var(--del-bg);text-decoration:line-through;text-decoration-thickness:1.5px;border-radius:2px} .crow ins{color:var(--ins);background:var(--ins-bg);text-decoration:underline;text-underline-offset:3px;border-radius:2px}
 .crow.fold{display:block;text-align:center;padding:4px;background:var(--paper-2)}
-.chip.ver{background:var(--ins-bg);color:var(--ins);font-family:var(--mono)} .chip.ver.ro{background:var(--rep-bg);color:var(--rep)} .verSel{font:inherit;font-size:calc(12px * var(--ui,1));border:1px solid var(--rule);border-radius:4px;background:var(--paper);color:var(--ink);padding:2px 4px;max-width:200px}
+.chip.ver{background:var(--ins-bg);color:var(--ins);font-family:var(--mono)} .chip.ver.ro{background:var(--rep-bg);color:var(--rep)} .verSel{font:inherit;font-size:calc(12px * var(--ui,1));border:1px solid var(--rule);border-radius:4px;background:var(--paper);color:var(--ink);padding:2px 4px;max-width:260px}
 .btn.ico{padding-left:8px;padding-right:8px;font-size:calc(15px * var(--ui,1));line-height:1}.btn.ico sup{font-size:.55em;margin-left:2px;vertical-align:.6em;font-family:var(--mono)}
 .beta{font-size:.55em;font-weight:500;color:var(--ink-3);letter-spacing:.02em;margin-left:.15em;vertical-align:.15em}#buildAt{font-family:var(--sans);font-size:1em;color:var(--ink-3);letter-spacing:0;font-weight:400}
 .empty{padding:16px;color:var(--ink-3);font-size:calc(13px * var(--ui,1))}
@@ -792,6 +796,7 @@ async function deleteMany(ids){
 }
 // 저장 안 한 채 떠날 때: 저장하고 이동 / 버리기 / 취소. 편집 화면(입력 중)은 저장 대상이 없으니 버리기/취소만
 async function leaveOk(){
+  if ((verStSave || verStBusy) && !(await flushVerSt(true))) return false;   // 옛 버전 메모 판정을 아직 안 올렸으면 먼저 올린다
   if (!view.dirty) return true;
   const c = view.mode==='case' ? (view.draft || cases.find(x=>x.id===view.id)) : null;
   const choice = await ask3('저장하지 않은 내용이 있습니다.', c && artifactNs ? '저장하고 이동' : null);
@@ -820,6 +825,7 @@ async function openCase(id){
   render();
 }
 function render(){
+  if (view.mode!=='cmp') cmpCleanup();   // 쪽 나란히에 연 PDF 를 비교 화면 밖에서는 닫는다
   if (drawMode && view.mode!=='case') setDraw(false);
   renderList(); requestAnimationFrame(syncTopActs);
   if (npop.h!=null) closeNotePop();
@@ -1049,7 +1055,8 @@ document.addEventListener('click', e=>{ if (!e.target.closest || !e.target.close
 function verChip(c){
   const vs=c.versions||[]; const cur=vs.length+1; const n=roVer||cur;
   if (!vs.length && !roVer) return '';
-  const opts=[...vs.map(v=>`<option value="${v.n}" ${roVer===v.n?'selected':''}>${v.n}버전 · ${esc(fmtWhen(v))}</option>`), `<option value="0" ${roVer?'':'selected'}>${cur}버전 (현재)</option>`].join('');
+  const curMarks = roVer ? ((cases.find(x=>x.id===c.id)||{}).marks||[]) : c.marks;   // 옛 버전을 볼 때 c 는 그 버전 사본이라, 현재 버전 메모는 목록 객체에서
+  const opts=[...vs.map(v=>`<option value="${v.n}" ${roVer===v.n?'selected':''}>${v.n}버전 · ${esc(fmtWhen(v))}${rateOpt(v.marks)}</option>`), `<option value="0" ${roVer?'':'selected'}>${cur}버전 (현재)${rateOpt(curMarks)}</option>`].join('');
   return `<span class="chip ver ${roVer?'ro':''}" title="${roVer?'옛 버전은 읽기만 됩니다':'버전 고르기'}">${roVer?`${n}버전 · 읽기 전용`:`${cur}버전`}</span><select class="verSel" id="verSel" title="버전 고르기">${opts}</select>`;
 }
 function versionCase(base, n){
@@ -1058,17 +1065,19 @@ function versionCase(base, n){
   const vc=Object.assign({}, base, JSON.parse(JSON.stringify({src:v.src||'', html:v.html||'', htmlSrc:v.htmlSrc||'', marks:v.marks||[], note:v.note||'', noteSegs:v.noteSegs||[], inks:v.inks||[], ocr:v.ocr||null, pages:v.pages||0, pnames:v.pnames||[], srcName:v.srcName||'', ts:v.ts||''})), {_ver:n, _pdfFile:v.pdfFile||'', pdf:'', loaded:true});
   return (base._verCache[n]=vc);
 }
-async function loadVersionPdf(base, vc){ const key=docKeys[base.id]||K; const pe=await ghRead(vc._pdfFile); if (!pe) throw new Error('이 버전의 PDF 파일이 없습니다'); vc.pdf=b64(await decB(key, pe)); }
+// 옛 버전 PDF 는 지금 열쇠로 먼저, 안 되면 사이트키로 한 번 더 푼다(2026-12-20). 지정, 잠금 전에 만든 옛 버전은 사이트키로 싸여 있을 수 있다
+async function decTry(keys, pe){ for (const k of [...new Set(keys.filter(Boolean))]){ try { return await decB(k, pe); } catch(e){} } throw new Error('열쇠가 맞지 않아 PDF 를 풀지 못했습니다'); }
+async function loadVersionPdf(base, vc){ const pe=await ghRead(vc._pdfFile); if (!pe) throw new Error('이 버전의 PDF 파일이 없습니다'); vc.pdf=b64(await decTry([docKeys[base.id], K], pe)); }
 function bindHead(c, collect){
   const isDraft = !!view.draft;
   const vs=$('#verSel'); if (vs) vs.addEventListener('change', async ()=>{ const n=+vs.value; if (!(await leaveOk())) { vs.value=roVer||0; return; } view.ver = n||null; view.draft=null; view.dirty=false; render(); });
-  const vb=$('#verBack'); if (vb) vb.addEventListener('click', ()=>{ view.ver=null; render(); });
-  const vc=$('#verCmp'); if (vc) vc.addEventListener('click', async ()=>{ if (view.dirty && !(await leaveOk())) return; const cur=(c.versions||[]).length+1; const b=roVer||cur; view.cmp={a:Math.max(1,b-1), b}; view.mode='cmp'; render(); });
+  const vb=$('#verBack'); if (vb) vb.addEventListener('click', async ()=>{ if (!(await leaveOk())) return; view.ver=null; render(); });
+  const vc=$('#verCmp'); if (vc) vc.addEventListener('click', async ()=>{ if ((view.dirty || verStSave) && !(await leaveOk())) return; const cur=(c.versions||[]).length+1; const b=roVer||cur; view.cmp = b>1 ? {a:b-1, b} : {a:1, b:Math.min(cur, 2)}; view.mode='cmp'; render(); });
   const vd=$('#verDrop'); if (vd) vd.addEventListener('click', async ()=>{ const vs=c.versions||[]; const last=vs[vs.length-1]; if (!last) return;
     if (!(await ask(`${vs.length+1}버전(현재)을 지우고 ${last.n}버전으로 되돌립니다. 이 버전에 쓴 메모 ${fmtN((c.marks||[]).length)}곳도 함께 지워집니다.`, '현재 버전 삭제'))) return;
     vd.disabled=true; vd.textContent='되돌리는 중…';
     try {
-      if (isPdf(c)){ const key=docKeys[c.id]||K; const pe=await ghRead(last.pdfFile); if (!pe) throw new Error('이전 버전 PDF 파일이 없습니다'); c.pdf=b64(await decB(key, pe)); c.pdfDirty=true; c._dropPdfFile=last.pdfFile; }
+      if (isPdf(c)){ const pe=await ghRead(last.pdfFile); if (!pe) throw new Error('이전 버전 PDF 파일이 없습니다'); c.pdf=b64(await decTry([docKeys[c.id], K], pe)); c.pdfDirty=true; c._dropPdfFile=last.pdfFile; }
       Object.assign(c, JSON.parse(JSON.stringify({src:last.src||'', html:last.html||'', htmlSrc:last.htmlSrc||'', marks:last.marks||[], note:last.note||'', noteSegs:last.noteSegs||[], ocr:last.ocr||null, pages:last.pages||0, pnames:last.pnames||[]})));
       restoreInks(c, JSON.stringify(last.inks||[]));   // 그은 선도 그 버전의 것으로(저장할 때 합쳐도 되살아나지 않게 묘비·새 시각으로)
       c.versions=vs.slice(0,-1); c.carried=[]; c._ghosts=null; c._verCache={}; view.dirty=true;
@@ -2138,9 +2147,13 @@ document.addEventListener('keydown', e=>{
   else if (k==='z' && e.shiftKey){ e.preventDefault(); redoMarks(c); }
 });
 // ── 메모 상태 · 거르기 · 자리 없는 메모 · 묶음 붙여 넣기 (이슈 기록처럼 쓰는 문서용 · 2026-10-12) ──
+// 메모 상태 셈과 반영률(반영됨 / 메모 전체). 보류도 분모에 든다: 「이 버전 메모 중 몇 건을 고쳤나」를 그대로 보이려고
+function stRate(marks){ const ms=marks||[]; const n=ms.length; let done=0, hold=0; ms.forEach(m=>{ if (m.st==='done') done++; else if (m.st==='hold') hold++; }); return {n, done, hold, open:n-done-hold, pct:n?Math.round(done*100/n):0}; }
+function rateChip(c){ const r=stRate(c.marks); if (!r.done && !r.hold) return ''; return `<span class="nrate" title="반영됨 ${fmtN(r.done)} / 메모 ${fmtN(r.n)}건 · 보류 ${fmtN(r.hold)}, 남은 것 ${fmtN(r.open)}">반영률 ${r.pct}%</span>`; }
+const rateOpt = ms => { const r=stRate(ms); return (r.done||r.hold) ? ` · 반영 ${fmtN(r.done)}/${fmtN(r.n)}` : ''; };
 function filterHtml(c){ const cnt={all:c.marks.length, open:0, done:0, hold:0}; c.marks.forEach(m=>{ cnt[m.st||'open']++; });
   if (!cnt.done && !cnt.hold && noteFilter==='all') return '';   // 상태를 한 번도 안 쓴 문서는 전처럼 아무것도 안 보인다
-  return `<span class="nfl">${[['all','전부'],['open','남은 것'],['done','반영됨'],['hold','보류']].map(([k,l])=>`<button class="tb ${noteFilter===k?'on':''}" data-nf="${k}">${l} ${fmtN(cnt[k])}</button>`).join('')}</span>`; }
+  return `<span class="nfl">${[['all','전부'],['open','남은 것'],['done','반영됨'],['hold','보류']].map(([k,l])=>`<button class="tb ${noteFilter===k?'on':''}" data-nf="${k}">${l} ${fmtN(cnt[k])}</button>`).join('')}</span>${rateChip(c)}`; }
 function setStatus(c, i, st){ const m=c.marks[i]; if (!m || !editable()) return; const nv=(m.st===st)?'':st;
   pushHist(c, `메모 ${i+1} ${nv?STATUS[nv]:'대기로'}`); if (nv){ m.st=nv; m.stBy=me?me.name:''; m.stById=me?me.id:''; m.stAt=Date.now(); } else { delete m.st; delete m.stBy; delete m.stById; delete m.stAt; }
   m.mt=Date.now(); view.dirty=true; const ub=$('#undoBtn'); if (ub) ub.disabled=false; syncTopActs(); refreshPdfHead(c); if (isPdf(c)) drawAllMarks(c); }
@@ -2194,6 +2207,21 @@ function bulkPaste(c){ if (!editable()) return; const ov=document.createElement(
     toast(`메모 ${fmtN(memos.length)}건${notes.length?' · 총평에 덧붙임':''} — 저장(Ctrl+S)하세요${bad.length?' · 못 읽은 덩어리 '+fmtN(bad.length):''}`); });
   document.addEventListener('keydown', onKey); document.body.appendChild(ov); ta.focus(); }
 // 옛 버전의 메모 지우기(편집자): 그 버전 스냅샷(c.versions[].marks)에서 빼고 바로 저장한다 — 옛 버전은 되돌리기 기록이 없으니 묻고 지운다
+// 옛 버전 메모의 반영 판정(2026-12-20). 옛 버전은 읽기 전용이라 view.dirty 를 쓰지 않고(저장 확인이 현재 버전 메모를 화면에서 다시 거둔다),
+// base.versions[].marks 와 보던 사본(_verCache)을 함께 고친 뒤 1.5초 모아서 saveDoc(base) 한 번. 화면을 떠날 때(leaveOk)와 창을 닫을 때도 챙긴다
+let verStSave=null, verStBusy=null;
+function setVerStatus(i, st){ const base=cases.find(x=>x.id===view.id); if (!base || !roVer || !artifactNs) return;
+  const v=(base.versions||[]).find(x=>x.n===roVer); const vc=base._verCache && base._verCache[roVer]; if (!v || !vc) return;
+  const mv=vc.marks[i]; if (!mv) return; const m=(mv.mid && (v.marks||[]).find(x=>x.mid===mv.mid)) || (v.marks||[])[i]; if (!m) return;
+  const nv=(mv.st===st)?'':st; const now=Date.now();
+  [m, mv].forEach(o=>{ if (nv){ o.st=nv; o.stBy=me?me.name:''; o.stById=me?me.id:''; o.stAt=now; } else { delete o.st; delete o.stBy; delete o.stById; delete o.stAt; } });
+  refreshPdfHead(vc); if (isPdf(vc)) drawAllMarks(vc);
+  if (verStSave) clearTimeout(verStSave.t); verStSave={base, n:roVer, t:setTimeout(()=>flushVerSt(false), 1500)}; }
+async function flushVerSt(quiet){ if (verStBusy) { try { await verStBusy; } catch(e){} } const s=verStSave; if (!s) return true; clearTimeout(s.t); verStSave=null;
+  const y=window.scrollY; const p=saveDoc(s.base, null); verStBusy=p; let ok=false; try { ok=await p; } finally { verStBusy=null; }
+  if (!ok && !verStSave) verStSave={base:s.base, n:s.n, t:null};   // 못 올렸으면 떠날 때 다시 해 본다(창을 닫을 때도 묻는다)
+  if (!quiet && view.mode==='case' && view.id===s.base.id && view.ver===s.n){ pendingSpot={y}; render(); }   // saveDoc 은 현재 버전 기준으로 머리를 고치므로 옛 버전 화면을 다시 그린다
+  return ok; }
 async function deleteVerMarks(idx){ const base=cases.find(x=>x.id===view.id); if (!base || !roVer || !artifactNs) return; const v=(base.versions||[]).find(x=>x.n===roVer); if (!v) return;
   const n=(v.marks||[]).length; if (!n) return;
   const q = idx==null ? `${roVer}버전의 메모 ${fmtN(n)}건을 모두 지우시겠습니까? 옛 버전이라 되돌리기가 없고, 바로 저장됩니다.` : `${roVer}버전의 ${idx+1}번 메모를 지우시겠습니까? 답글도 함께 지워지고, 옛 버전이라 되돌리기가 없으며 바로 저장됩니다.`;
@@ -2363,7 +2391,7 @@ function renderPdfNotes(c){
     ${(()=>{ const ed=canEdit && m._editing; const canDel=canEdit && (!m.byId || (me && (m.byId===me.id || me.role==='admin')));
       const body = ed
         ? `${m.kind==='rep' ? `<textarea rows="1" class="after" data-i="${i}" data-f="after" placeholder="이렇게 바꿈">${esc(m.after||'')}</textarea>` : ''}${mdField(m.reason||'', `data-i="${i}" data-f="reason"`, m.kind==='memo'?'메모':'왜 고쳤는지', 'txt', m.segs)}<div class="mbtns"><button class="btn small primary" data-act="msave" data-i="${i}">저장 <kbd>Ctrl+↵</kbd></button><button class="btn small" data-act="mcancel" data-i="${i}">취소 <kbd>Esc</kbd></button></div>`
-        : `${m.kind==='rep' ? `<div class="txt after">${esc(m.after||'')}</div>` : ''}<div class="txt">${md(m.reason||'', m.segs)}</div><div class="macts">${canEdit?`<button class="rl st ${m.st==='done'?'on':''}" data-act="mst" data-st="done" data-i="${i}" title="반영됐으면 표시 — 다시 누르면 대기로">반영됨</button><button class="rl st ${m.st==='hold'?'on':''}" data-act="mst" data-st="hold" data-i="${i}" title="보류 — 다시 누르면 대기로">보류</button><span class="sp"></span>${(m.free&&isPdf(c))?`<button class="rl" data-act="mplace" data-i="${i}" title="쪽 위에 네모를 끌어 이 메모의 자리를 붙입니다">자리 잡기</button><button class="rl" data-act="mpage" data-i="${i}" title="이 메모를 다른 쪽(또는 문서 전체)으로 옮깁니다">쪽 바꾸기</button>`:''}`:''}<button class="rl" data-act="mcopy" data-i="${i}" title="이 메모 한 건을 글로 복사합니다">복사</button>${(!canEdit && roVer && artifactNs)?`<button class="rl" data-act="vdel" data-i="${i}" title="이 옛 버전에서 이 메모를 지웁니다 — 바로 저장되고 되돌리기가 없습니다">삭제</button>`:''}${canEdit?`<button class="rl" data-act="medit" data-i="${i}">수정</button>${canDel?`<button class="rl" data-act="mdel" data-i="${i}">삭제</button>`:''}`:''}</div>`;
+        : `${m.kind==='rep' ? `<div class="txt after">${esc(m.after||'')}</div>` : ''}<div class="txt">${md(m.reason||'', m.segs)}</div><div class="macts">${(!canEdit && roVer && artifactNs)?`<button class="rl st ${m.st==='done'?'on':''}" data-act="vst" data-st="done" data-i="${i}" title="이 옛 버전 메모가 반영됐으면 표시 — 잠시 뒤 저장됩니다 · 다시 누르면 대기로">반영됨</button><button class="rl st ${m.st==='hold'?'on':''}" data-act="vst" data-st="hold" data-i="${i}" title="보류 — 잠시 뒤 저장됩니다 · 다시 누르면 대기로">보류</button><span class="sp"></span>`:''}${canEdit?`<button class="rl st ${m.st==='done'?'on':''}" data-act="mst" data-st="done" data-i="${i}" title="반영됐으면 표시 — 다시 누르면 대기로">반영됨</button><button class="rl st ${m.st==='hold'?'on':''}" data-act="mst" data-st="hold" data-i="${i}" title="보류 — 다시 누르면 대기로">보류</button><span class="sp"></span>${(m.free&&isPdf(c))?`<button class="rl" data-act="mplace" data-i="${i}" title="쪽 위에 네모를 끌어 이 메모의 자리를 붙입니다">자리 잡기</button><button class="rl" data-act="mpage" data-i="${i}" title="이 메모를 다른 쪽(또는 문서 전체)으로 옮깁니다">쪽 바꾸기</button>`:''}`:''}<button class="rl" data-act="mcopy" data-i="${i}" title="이 메모 한 건을 글로 복사합니다">복사</button>${(!canEdit && roVer && artifactNs)?`<button class="rl" data-act="vdel" data-i="${i}" title="이 옛 버전에서 이 메모를 지웁니다 — 바로 저장되고 되돌리기가 없습니다">삭제</button>`:''}${canEdit?`<button class="rl" data-act="medit" data-i="${i}">수정</button>${canDel?`<button class="rl" data-act="mdel" data-i="${i}">삭제</button>`:''}`:''}</div>`;
       return body; })()}${reactsHtml(m, i)}${repliesHtml(m, i)}</div>`; }).join('');
   notes.querySelectorAll('.nn').forEach(b=>b.addEventListener('click', ()=>{ const n=b.closest('.note'); if (!n) return; jumpCur=n.dataset.h; const go=()=>{ if (n.classList.contains('free')) jumpToScope(+n.dataset.p, +n.dataset.h); else jumpToHunk(+n.dataset.h); }; if (pdfListMode){ pdfListMode=false; textRevMode=false; refreshPdfHead(c); setTimeout(go, 60); } else go(); }));
   notes.querySelectorAll('.nvb').forEach(b=>b.addEventListener('click', e=>{ e.preventDefault(); const n=b.closest('.note'); if (n) jumpCur=n.dataset.h; jumpMemo(+b.dataset.d); }));
@@ -2373,6 +2401,7 @@ function renderPdfNotes(c){
     const i=+b.dataset.i; collectMarks(c); const t=markText(c, i);
     if (t) copyText(t, `${i+1}번 메모를 복사했습니다`); }));
   notes.querySelectorAll('[data-act="vdel"]').forEach(b=>b.addEventListener('click', ()=>deleteVerMarks(+b.dataset.i)));
+  notes.querySelectorAll('[data-act="vst"]').forEach(b=>b.addEventListener('click', ()=>setVerStatus(+b.dataset.i, b.dataset.st)));
   { const va=$('#vdelAll'); if (va) va.addEventListener('click', ()=>deleteVerMarks(null)); }
   notes.querySelectorAll('[data-act="mst"]').forEach(b=>b.addEventListener('click', ()=>setStatus(c, +b.dataset.i, b.dataset.st)));
   notes.querySelectorAll('[data-act="mpage"]').forEach(b=>b.addEventListener('click', ()=>movePageMemo(c, +b.dataset.i)));
@@ -3935,12 +3964,53 @@ function alignTexts(oldT, newT){
 function versionText(c, n){ const cur=(c.versions||[]).length+1; if (n>=cur) return isPdf(c) ? pdfLinesText(c.ocr) : docText(c); const v=(c.versions||[]).find(x=>x.n===n); return v ? verText(v) : ''; }
 function versionLabel(c, n){ const cur=(c.versions||[]).length+1; if (n>=cur) return `${cur}버전 (현재) · ${fmtWhen(c)}`; const v=(c.versions||[]).find(x=>x.n===n); return v ? `${n}버전 · ${fmtWhen(v)}` : n+'버전'; }
 let cmpFold=true;
+let cmpPages=null;   // PDF 버전 비교: null = 글자 인식이 없으면 쪽 나란히, 있으면 글 비교 · true/false = 고른 것(2026-12-20)
+let cmpPdfDocs=[], cmpIO=null;   // 쪽 나란히에 연 pdf.js 문서와 지켜보기(다시 그리거나 닫을 때 정리)
+function cmpCleanup(){ if (cmpIO){ try { cmpIO.disconnect(); } catch(e){} cmpIO=null; } cmpPdfDocs.forEach(d=>{ try { d.destroy(); } catch(e){} }); cmpPdfDocs=[]; drawCmpPages.tok=null; }
+async function cmpVerPdf(c, n){ const cur=(c.versions||[]).length+1;
+  if (n>=cur){ if (!c.pdf) throw new Error('현재 버전 PDF 가 아직 없습니다'); return {pdf:c.pdf, marks:c.marks||[]}; }
+  const vc=versionCase(c, n); if (!vc) throw new Error(`${n}버전이 없습니다`); if (!vc.pdf) await loadVersionPdf(c, vc); return {pdf:vc.pdf, marks:vc.marks||[]}; }
+// 두 버전의 같은 번호 쪽을 나란히. 쪽은 화면 근처에 올 때 그리고(긴 문서도 메모리를 덜 쓰게), 그 버전에 단 메모 자리를 겹친다. 자르기(crop)는 쓰지 않고 쪽 전체를 보인다(메모 좌표가 원본 쪽 기준)
+async function drawCmpPages(c, a, b){
+  cmpCleanup(); const tok=Symbol(); drawCmpPages.tok=tok; const body=$('#cpgBody'); if (!body) return;
+  let A, B;
+  try { await ensurePdfjs(); [A, B]=await Promise.all([cmpVerPdf(c, a), cmpVerPdf(c, b)]);
+    const docs=await Promise.all([A, B].map(x=>window.pdfjsLib.getDocument({data:b64ToBytes(x.pdf)}).promise));
+    if (drawCmpPages.tok!==tok){ docs.forEach(d=>{ try { d.destroy(); } catch(e){} }); return; }
+    A.doc=docs[0]; B.doc=docs[1]; cmpPdfDocs=docs; }
+  catch(e){ if (drawCmpPages.tok===tok) body.innerHTML=`<p class="msg err" style="padding:20px">PDF 를 열지 못했습니다: ${esc((e&&e.message)||e)}</p>`; return; }
+  if (drawCmpPages.tok!==tok || !document.body.contains(body)) return;
+  const N=Math.max(A.doc.numPages, B.doc.numPages);
+  const p1=await A.doc.getPage(1); const v1=p1.getViewport({scale:1}); const ar=(v1.width/v1.height).toFixed(4);
+  body.innerHTML=Array.from({length:N}, (_,k)=>`<div class="cpgrow" data-p="${k+1}"><div class="cpg" data-s="a" data-p="${k+1}"><div class="cpgno">${k+1}쪽</div><div class="cph" style="aspect-ratio:${ar}"></div></div><div class="cpg" data-s="b" data-p="${k+1}"><div class="cpgno">${k+1}쪽</div><div class="cph" style="aspect-ratio:${ar}"></div></div></div>`).join('');
+  const one=async (S, side, p)=>{ const cell=body.querySelector(`.cpg[data-s="${side}"][data-p="${p}"]`); if (!cell) return;
+    if (p>S.doc.numPages){ cell.classList.add('none'); cell.innerHTML=`<div class="cpgno">${p}쪽 없음</div>`; return; }
+    const page=await S.doc.getPage(p); if (drawCmpPages.tok!==tok) return;
+    const W=Math.max(120, cell.clientWidth-16), dpr=Math.min(window.devicePixelRatio||1, 2), vb=page.getViewport({scale:1}); const vp=page.getViewport({scale:W*dpr/vb.width});
+    const cv=document.createElement('canvas'); cv.width=Math.max(1, Math.floor(vp.width)); cv.height=Math.max(1, Math.floor(vp.height));
+    const ctx=cv.getContext('2d'); ctx.fillStyle='#fff'; ctx.fillRect(0, 0, cv.width, cv.height);
+    try { await page.render({canvasContext:ctx, viewport:vp}).promise; } catch(e){ return; } if (drawCmpPages.tok!==tok) return;
+    const nm=S.marks.map((m,i)=>({m, h:i+1})).filter(x=>x.m.page===p && !x.m.free && (x.m.rects||[]).length);
+    cell.innerHTML=`<div class="cpgno">${p} / ${S.doc.numPages}${nm.length?` · 메모 ${fmtN(nm.length)}`:''}</div><div class="cpage"></div>`; const pg=cell.querySelector('.cpage'); pg.appendChild(cv);
+    const ov=document.createElement('div'); ov.className='cmarks'; pg.appendChild(ov);
+    nm.forEach(({m, h})=>m.rects.forEach((r, ri)=>{ const ex=(m.st?' '+m.st:''); const d=document.createElement('div'); d.className=`mbox ${m.kind}${m.area?' area':''}${ex}`;
+      d.style.left=(r[0]*100)+'%'; d.style.top=(r[1]*100)+'%'; d.style.width=(r[2]*100)+'%'; d.style.height=(r[3]*100)+'%'; ov.appendChild(d);
+      if (!ri){ const k=document.createElement('span'); k.className=`cmk ${m.kind}${ex}`; k.textContent=h; k.title=(m.st?STATUS[m.st]+' · ':'')+String(m.reason||m.text||'').replace(/\s+/g,' ').slice(0, 80);
+        k.style.left=((r[0]+r[2])*100)+'%'; k.style.top=(r[1]*100)+'%'; ov.appendChild(k); } }));
+  };
+  const queue=[]; let busy=false;
+  const pump=async ()=>{ if (busy) return; busy=true; try { while (queue.length && drawCmpPages.tok===tok){ const p=queue.shift(); await one(A, 'a', p); await one(B, 'b', p); } } finally { busy=false; } };
+  cmpIO=new IntersectionObserver(es=>{ es.forEach(e=>{ if (!e.isIntersecting) return; cmpIO.unobserve(e.target); queue.push(+e.target.dataset.p); }); pump(); }, {rootMargin:'900px 0px'});
+  body.querySelectorAll('.cpgrow').forEach(r=>cmpIO.observe(r));
+}
 function renderCompare(main, c){
   const cur=(c.versions||[]).length+1; const a=Math.min(Math.max(1, view.cmp.a), cur), b=Math.min(Math.max(1, view.cmp.b), cur);
   const opts=n=>Array.from({length:cur},(_,k)=>k+1).map(k=>`<option value="${k}" ${k===n?'selected':''}>${esc(versionLabel(c,k))}</option>`).join('');
   const tA=versionText(c,a), tB=versionText(c,b);
   const noText = isPdf(c) && (!tA.trim() || !tB.trim());
-  const rows = noText ? [] : alignTexts(tA, tB);
+  const pgMode = isPdf(c) && (cmpPages===null ? noText : cmpPages);   // PDF 는 쪽 그림을 나란히 볼 수 있다(글자 인식이 없으면 처음부터 이쪽)
+  if (!pgMode) cmpCleanup();
+  const rows = (noText || pgMode) ? [] : alignTexts(tA, tB);
   const nMod=rows.filter(r=>r.t==='mod').length, nDel=rows.filter(r=>r.t==='del').length, nIns=rows.filter(r=>r.t==='ins').length, nEq=rows.filter(r=>r.t==='eq').length;
   // 같은 문장이 길게 이어지면 접는다(앞뒤 1문장만 남김)
   const parts=[]; let run=[];
@@ -3951,13 +4021,15 @@ function renderCompare(main, c){
   main.innerHTML=`<div class="head"><div class="eyebrow"><span class="chip">버전 비교</span><span>${esc(c.title||'')}</span></div>
     <h2>버전 비교 <span class="hbtns"><button class="btn small primary" id="cmpClose">비교 닫기</button></span></h2>
     <div class="cmpbar"><label>왼쪽 <select class="verSel" id="cmpA">${opts(a)}</select></label><span class="arrow">↔</span><label>오른쪽 <select class="verSel" id="cmpB">${opts(b)}</select></label>
-      <span class="stats">${noText?'':`<span>같음 <b>${fmtN(nEq)}</b></span><span class="i">고침 <b>${fmtN(nMod)}</b></span><span class="d">빠짐 <b>${fmtN(nDel)}</b></span><span class="m">새로 <b>${fmtN(nIns)}</b></span>`}</span>
-      <span class="spacer"></span><button class="btn small" id="cmpFold">${cmpFold?'같은 문장 모두 펼치기':'같은 문장 접기'}</button></div>
-    <div class="hint">문장 단위로 맞춘 뒤 바뀐 문장은 낱말 단위로 <del>빠진 말</del>·<ins>들어온 말</ins>을 칠합니다. 통째로 새로 쓴 문장은 「빠짐」과 「새로」 행으로 갈립니다.${isPdf(c)?' PDF 는 글자 인식(OCR)한 글을 기준으로 비교합니다. 그림·배치는 「버전 고르기」로 각 버전을 열어 보세요.':''}</div></div>
-    <div class="cmp">${noText?`<p class="msg" style="padding:20px">두 버전 모두 글자 인식(OCR)이 되어 있어야 비교할 수 있습니다. 각 버전을 열어 「글자 인식(OCR)」을 돌린 뒤 저장해 주세요.</p>`:`<div class="chead"><div>${esc(versionLabel(c,a))}</div><div>${esc(versionLabel(c,b))}</div></div>${parts.map(rowHtml).join('')}`}</div>`;
-  $('#cmpClose').addEventListener('click', ()=>{ view.mode='case'; view.cmp=null; render(); });
+      <span class="stats">${(noText||pgMode)?'':`<span>같음 <b>${fmtN(nEq)}</b></span><span class="i">고침 <b>${fmtN(nMod)}</b></span><span class="d">빠짐 <b>${fmtN(nDel)}</b></span><span class="m">새로 <b>${fmtN(nIns)}</b></span>`}</span>
+      <span class="spacer"></span>${isPdf(c)?`<button class="btn small${pgMode?' on':''}" id="cmpPg" title="${pgMode?'글자 인식(OCR)한 글을 문장 단위로 비교합니다':'두 버전의 같은 번호 쪽을 그림 그대로 나란히 놓습니다'}">${pgMode?'글 비교로':'쪽 나란히'}</button>`:''}${pgMode?'':`<button class="btn small" id="cmpFold">${cmpFold?'같은 문장 모두 펼치기':'같은 문장 접기'}</button>`}</div>
+    <div class="hint">${pgMode?`두 버전의 같은 번호 쪽을 나란히 놓고, 각 버전에 단 메모 자리를 겹쳐 보입니다(흐린 것은 반영됨). 쪽을 넣거나 뺐으면 번호가 어긋날 수 있습니다. 자르기는 빼고 쪽 전체를 보입니다.`:`문장 단위로 맞춘 뒤 바뀐 문장은 낱말 단위로 <del>빠진 말</del>·<ins>들어온 말</ins>을 칠합니다. 통째로 새로 쓴 문장은 「빠짐」과 「새로」 행으로 갈립니다.${isPdf(c)?' PDF 는 글자 인식(OCR)한 글을 기준으로 비교합니다. 그림과 배치는 「쪽 나란히」로 보세요.':''}`}</div></div>
+    ${pgMode?`<div class="cmp cpgs"><div class="chead"><div>${esc(versionLabel(c,a))}</div><div>${esc(versionLabel(c,b))}</div></div><div id="cpgBody"><p class="msg" style="padding:20px">쪽을 불러오는 중…</p></div></div>`:`<div class="cmp">${noText?`<p class="msg" style="padding:20px">두 버전 모두 글자 인식(OCR)이 되어 있어야 비교할 수 있습니다. 각 버전을 열어 「글자 인식(OCR)」을 돌린 뒤 저장해 주세요.</p>`:`<div class="chead"><div>${esc(versionLabel(c,a))}</div><div>${esc(versionLabel(c,b))}</div></div>${parts.map(rowHtml).join('')}`}</div>`}`;
+  $('#cmpClose').addEventListener('click', ()=>{ cmpCleanup(); view.mode='case'; view.cmp=null; render(); });
+  { const pb=$('#cmpPg'); if (pb) pb.addEventListener('click', ()=>{ cmpPages=!pgMode; render(); }); }
+  if (pgMode) drawCmpPages(c, a, b);
   $('#cmpA').addEventListener('change', e=>{ view.cmp.a=+e.target.value; render(); }); $('#cmpB').addEventListener('change', e=>{ view.cmp.b=+e.target.value; render(); });
-  $('#cmpFold').addEventListener('click', ()=>{ cmpFold=!cmpFold; render(); });
+  { const fb=$('#cmpFold'); if (fb) fb.addEventListener('click', ()=>{ cmpFold=!cmpFold; render(); }); }
   main.querySelectorAll('[data-unfold]').forEach(bt=>bt.addEventListener('click', ()=>{ const idx=[...main.querySelectorAll('.crow.fold')].indexOf(bt.closest('.crow')); const fold=parts.filter(x=>x.t==='fold')[idx]; if (!fold) return; bt.closest('.crow').outerHTML=fold.rows.map(rowHtml).join(''); }));
 }
 // ══════════════ 직전 버전 메모: 흐리게 겹쳐 보이고, 「이월」로만 현재 버전에 들어온다 ══════════════
@@ -5102,7 +5174,7 @@ function showNewBuild(b){
     [{v:'later', l:'나중에', f:el=>{ newBuildHid=b; el.classList.remove('show'); }},   // 나중에 = 이 판은 다시 안 알림(더 새 판이 오면 또 알림)
      {v:'go', l:'새로고침', primary:true, f:()=>reloadFresh()}]);
 }
-function unsavedWork(){ if (view.dirty || view.draft || view.mode==='edit') return true; const c=cases.find(x=>x.id===view.id); return !!(c && (c.marks||[]).some(m=>m._editing)); }
+function unsavedWork(){ if (view.dirty || view.draft || view.mode==='edit' || verStSave || verStBusy) return true; const c=cases.find(x=>x.id===view.id); return !!(c && (c.marks||[]).some(m=>m._editing)); }
 function reloadFresh(force){   // force = 열쇠가 바뀌어 어차피 저장 못 하는 때(브라우저의 「떠나시겠습니까」는 그대로 뜬다)
   if (!force && unsavedWork()){ toast('저장하지 않은 고침이 있습니다. 먼저 저장한 뒤 새로고침해 주세요'); return; }
   const q=new URLSearchParams(location.search); q.set('v', Date.now().toString(36));
@@ -5429,7 +5501,7 @@ window.addEventListener('resize', ()=>{ layoutNotes(); fixBodyWidth(); clearTime
 // 어느 길로 사라졌는지 확정하지 못했다. 저장 시점이 사람 손에만 달려 있어야 무엇이 올라갔는지 분명하다.
 // 다시 만들 생각이면 mergeRemote 의 「원격에 없고 기준에 있으면 버린다」부터 손볼 것 —
 // 자동저장은 그 기준(_base)을 사람 몰래 갱신해서 위험을 키웠다.
-window.addEventListener('beforeunload', e=>{ if (view.dirty){ e.preventDefault(); e.returnValue=''; } });
+window.addEventListener('beforeunload', e=>{ if (view.dirty || verStSave || verStBusy){ e.preventDefault(); e.returnValue=''; } });
 document.fonts && document.fonts.ready.then(()=>layoutNotes());
 
 $('#btnLock').addEventListener('click', lockNow);
