@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SN Docs (Beta)</title>
-<meta name="build" content="2026-12-20T16:52:42+09:00">
+<meta name="build" content="2026-12-21T19:48:41+09:00">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2232%22 height=%2232%22 viewBox=%220 0 26 26%22 fill=%22none%22%3E%3Cpath d=%22M6.5 3.5h9l5 5v14a1 1 0 0 1-1 1h-13a1 1 0 0 1-1-1v-18a1 1 0 0 1 1-1z%22 fill=%22#fff%22 stroke=%22#1F2430%22 stroke-width=%221.7%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M15.5 3.5v5h5%22 stroke=%22#1F2430%22 stroke-width=%221.7%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M9 13h8M9 17h8%22 stroke=%22#8A909B%22 stroke-width=%221.5%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M8 20.5c1.5-1.4 3-1.4 4.5 0s3 1.4 4.5 0%22 stroke=%22#C4342D%22 stroke-width=%221.8%22 stroke-linecap=%22round%22/%3E%3C/svg%3E"><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png"><link rel="icon" type="image/png" sizes="192x192" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600&family=IBM+Plex+Sans+KR:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
@@ -157,6 +157,7 @@ body.placing .page{cursor:crosshair} body.mkdrag,body.mkdrag .page,body.mkdrag .
 .crow.eq{color:#6b7280} .crow.del .cl{background:var(--del-bg)} .crow.ins .cr{background:var(--ins-bg)} .crow.mod .cl,.crow.mod .cr{background:#FFFBEA}
 .crow del{color:var(--del);background:var(--del-bg);text-decoration:line-through;text-decoration-thickness:1.5px;border-radius:2px} .crow ins{color:var(--ins);background:var(--ins-bg);text-decoration:underline;text-underline-offset:3px;border-radius:2px}
 .crow.fold{display:block;text-align:center;padding:4px;background:var(--paper-2)}
+.chip.es{background:var(--ins-bg);color:var(--ins)}.chip.es.done{background:var(--memo-bg);color:var(--memo)}
 .chip.ver{background:var(--ins-bg);color:var(--ins);font-family:var(--mono)} .chip.ver.ro{background:var(--rep-bg);color:var(--rep)} .verSel{font:inherit;font-size:calc(12px * var(--ui,1));border:1px solid var(--rule);border-radius:4px;background:var(--paper);color:var(--ink);padding:2px 4px;max-width:260px}
 .btn.ico{padding-left:8px;padding-right:8px;font-size:calc(15px * var(--ui,1));line-height:1}.btn.ico sup{font-size:.55em;margin-left:2px;vertical-align:.6em;font-family:var(--mono)}
 .beta{font-size:.55em;font-weight:500;color:var(--ink-3);letter-spacing:.02em;margin-left:.15em;vertical-align:.15em}#buildAt{font-family:var(--sans);font-size:1em;color:var(--ink-3);letter-spacing:0;font-weight:400}
@@ -640,6 +641,77 @@ body.area-mode .page{touch-action:none}
 .npop-head button{min-width:40px;min-height:36px;border:1px solid var(--rule);background:transparent;border-radius:6px;font-size:16px;color:var(--ink);cursor:pointer} .npop-head button:disabled{opacity:.3}
 .npop-body{overflow-y:auto;padding:10px 12px 12px;-webkit-overflow-scrolling:touch}
 .npop .note{position:static;margin:0} .npop .note .nv{display:none}
+/* ── 전자계약(2026-12-21) ── */
+.head.es-head{position:static}
+.esgrid{display:grid;grid-template-columns:minmax(0,1fr) calc(340px * var(--ui,1));gap:18px;align-items:start;max-width:1320px;margin:0 auto;padding:0 4px 80px}
+.espages{display:flex;flex-direction:column;gap:16px;align-items:center;min-width:0}
+.espage{position:relative;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.16);max-width:100%}
+.espage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.espage .esno{position:absolute;left:6px;top:3px;font:11px var(--mono);color:#8A909B;z-index:1}
+.espage .esov{position:absolute;inset:0;z-index:2}
+body.es-placing .espage,body.es-placing .espage .esf{cursor:crosshair}
+.esf{position:absolute;border:2px dashed var(--sc);background:color-mix(in srgb,var(--sc) 13%,transparent);border-radius:3px;display:flex;align-items:center;justify-content:center;overflow:hidden;user-select:none;touch-action:none}
+.esf.draft{cursor:move}
+.esf .lb{font:600 calc(11px * var(--ui,1)) var(--sans);color:var(--sc);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 3px;pointer-events:none;max-width:100%}
+.esf.sel{border-style:solid;box-shadow:0 0 0 3px color-mix(in srgb,var(--sc) 30%,transparent)}
+.esf .esh{position:absolute;right:-1px;bottom:-1px;width:13px;height:13px;background:var(--sc);cursor:nwse-resize;border-radius:3px 0 2px 0}
+.esf.got{border-style:solid;border-width:1px;background:transparent}
+.esf img{max-width:100%;max-height:100%;object-fit:contain;pointer-events:none}
+.esf .tv{font:500 12px var(--sans);color:#111;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 3px;width:100%;pointer-events:none}
+.esside{position:sticky;top:calc(var(--top-h,50px) + 10px);background:var(--paper);border:1px solid var(--paper-3);border-radius:6px;padding:12px 14px 14px;max-height:calc(100vh - var(--top-h,50px) - 24px);overflow:auto;font-size:calc(13.5px * var(--ui,1))}
+.esside h4{font-family:var(--serif);font-size:calc(15.5px * var(--ui,1));font-weight:600;margin:16px 0 8px}
+.esside h4:first-child,.esside .es-warn+h4{margin-top:0}
+.es-warn{background:var(--rep-bg);border:1px solid var(--rep-line);border-radius:5px;padding:8px 10px;margin:0 0 12px;line-height:1.5}
+.es-s{display:grid;grid-template-columns:10px minmax(0,1fr) auto;gap:5px 8px;align-items:center;padding:8px 0;border-bottom:1px dashed var(--paper-3)}
+.es-s .dot,.es-sg .dot{width:10px;height:10px;border-radius:50%;background:var(--sc);display:inline-block}
+.es-s .x{border:0;background:none;color:var(--ink-3);font-size:18px;cursor:pointer;padding:0 4px;line-height:1}
+.es-s .x:hover{color:var(--del)}
+.es-in{width:100%;font:inherit;padding:6px 8px;border:1px solid var(--paper-3);border-radius:4px;background:var(--paper);color:var(--ink);min-width:0}
+.es-in:focus{outline:2px solid var(--focus);outline-offset:-1px}
+.es-ph{display:flex;flex-direction:column;gap:4px}
+.es-ph label{font-size:calc(12.5px * var(--ui,1));color:var(--ink-2);display:flex;align-items:center;gap:5px}
+.es-ph small{color:var(--ink-3)}
+#esAddS{margin-top:8px}
+.es-who{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}
+.es-pick{font:inherit;font-size:calc(13px * var(--ui,1));border:1.5px solid var(--sc);color:var(--sc);background:transparent;border-radius:14px;padding:3px 10px;cursor:pointer}
+.es-pick[aria-pressed="true"]{background:var(--sc);color:#fff}
+.es-types{display:flex;gap:6px;flex-wrap:wrap}
+.es-types .btn.on{background:var(--ink);color:var(--paper)}
+.es-tip{color:var(--ink-2);font-size:calc(12.5px * var(--ui,1));margin:8px 0;line-height:1.5}
+.es-selbox{border:1px solid var(--sc);border-left-width:4px;border-radius:5px;padding:8px 10px;display:flex;flex-direction:column;gap:6px;margin:0 0 8px}
+.es-selbox label{display:flex;align-items:center;gap:6px}
+.es-selbox .btn{align-self:flex-start}
+.es-selbox label input:not([type=checkbox]),.es-selbox select{flex:1;font:inherit;padding:4px 6px;border:1px solid var(--paper-3);border-radius:4px;background:var(--paper);color:var(--ink)}
+.es-sum{display:flex;flex-direction:column;gap:3px;font-size:calc(12.5px * var(--ui,1));color:var(--ink-2)}
+.es-sum i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--sc);margin-right:6px}
+.es-l{display:flex;flex-direction:column;gap:3px;margin:0 0 8px;color:var(--ink-2);font-size:calc(12.5px * var(--ui,1))}
+.es-l .es-in,.es-l select{font-size:calc(13.5px * var(--ui,1));color:var(--ink)}
+.es-l select{font:inherit;padding:5px 6px;border:1px solid var(--paper-3);border-radius:4px;background:var(--paper);color:var(--ink);width:auto;align-self:flex-start}
+.es-acts{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 4px}
+.es-acts.end{margin-top:14px;padding-top:10px;border-top:1px solid var(--paper-3)}
+.es-info{background:var(--paper-2);border-radius:5px;padding:8px 10px;line-height:1.6;margin:0 0 10px;color:var(--ink-2)}
+.es-info code{font-family:var(--mono);font-size:.92em;color:var(--ink)}
+.es-sg{border-left:3px solid var(--sc);padding:6px 0 6px 10px;margin:0 0 8px}
+.es-sgh{display:flex;align-items:center;gap:8px}
+.es-sgm{color:var(--ink-2);font-size:calc(12.5px * var(--ui,1));word-break:break-all}
+.es-sgt{color:var(--ink-3);font-size:calc(12px * var(--ui,1));line-height:1.5}
+.es-sgt b{color:var(--memo)}
+.es-sga{display:flex;gap:6px;margin-top:5px;flex-wrap:wrap}
+.es-st{font-size:calc(11.5px * var(--ui,1));padding:1px 7px;border-radius:3px;background:var(--paper-3);color:var(--ink-2);white-space:nowrap}
+.es-st.signed{background:var(--memo-bg);color:var(--memo)}
+.es-st.declined{background:var(--del-bg);color:var(--del)}
+.es-st.verified,.es-st.opened{background:var(--ins-bg);color:var(--ins)}
+.es-log{margin-top:10px;font-size:calc(12.5px * var(--ui,1))}
+.es-log summary{cursor:pointer;color:var(--ink-2)}
+.es-log table{border-collapse:collapse;width:100%;margin-top:6px}
+.es-log td{padding:2px 6px 2px 0;vertical-align:top;color:var(--ink-2)}
+.es-log td:first-child{font-family:var(--mono);white-space:nowrap;color:var(--ink-3)}
+.es-prev{display:flex;align-items:center;gap:6px;padding:3px 0}
+.es-srv .es-l{margin-bottom:10px}
+@media (max-width:760px){
+  .esgrid{grid-template-columns:minmax(0,1fr);padding:0 0 80px}
+  .esside{position:static;max-height:none;order:-1}
+}
 </style>
 </head>
 <body>
@@ -747,7 +819,7 @@ function renderList(){
   rows.slice(0, lim).forEach(c=>{
     const li=document.createElement('li'); li.className = (view.mode==='case' && view.id===c.id) ? 'on' : ''; li.title = [c.title||'', c.owner ? '올린 사람: '+userLabel('', c.owner) : ''].filter(Boolean).join('\n'); li.dataset.id=c.id;
     if (selMode) li.classList.add('sel');
-    li.innerHTML = (selMode ? `<input type="checkbox" class="ck" ${selIds.has(c.id)?'checked':''}>` : '') + (artifactNs && !selMode ? `<button class="more" title="정보 수정 · 삭제">…</button>` : '') + `<span class="t">${esc(c.title||'(제목 없음)')}</span><span class="m"><span>${esc(fmtWhen(c))}</span><span class="chip ${isPdf(c)?'pdf':''}">${isPdf(c)?'PDF':(c.type==='word'?'Word':(isHtmlDoc(c)?'HTML':'텍스트'))}</span>${(c.ver||1)>1?`<span class="chip ver" title="버전 ${c.ver}개">v${c.ver}</span>`:''}${c.lock?'<span title="문서 비밀번호 있음">🔒</span>':''}<span>${fmtN(caseCount(c))}곳</span></span>`;
+    li.innerHTML = (selMode ? `<input type="checkbox" class="ck" ${selIds.has(c.id)?'checked':''}>` : '') + (artifactNs && !selMode ? `<button class="more" title="정보 수정 · 삭제">…</button>` : '') + `<span class="t">${esc(c.title||'(제목 없음)')}</span><span class="m"><span>${esc(fmtWhen(c))}</span><span class="chip ${isPdf(c)?'pdf':''}">${isPdf(c)?'PDF':(c.type==='word'?'Word':(isHtmlDoc(c)?'HTML':'텍스트'))}</span>${(c.ver||1)>1?`<span class="chip ver" title="버전 ${c.ver}개">v${c.ver}</span>`:''}${c.es?`<span class="chip es${c.es.st==='done'?' done':''}" title="전자계약">${esc(esChip(c.es))}</span>`:''}${c.lock?'<span title="문서 비밀번호 있음">🔒</span>':''}<span>${fmtN(caseCount(c))}곳</span></span>`;
     li.addEventListener('click', e=>{
       if (selMode){
         const items=[...ul.querySelectorAll('li')]; const idx=items.indexOf(li);
@@ -813,6 +885,7 @@ async function deleteMany(ids){
 }
 // 저장 안 한 채 떠날 때: 저장하고 이동 / 버리기 / 취소. 편집 화면(입력 중)은 저장 대상이 없으니 버리기/취소만
 async function leaveOk(){
+  if (view.mode==='esign' && esDirty && !(await esLeaveOk())) return false;   // 전자계약 화면은 view.dirty 를 쓰지 않는다(아래 「저장하고 이동」이 화면 메모를 거두므로)
   if ((verStSave || verStBusy) && !(await flushVerSt(true))) return false;   // 옛 버전 메모 판정을 아직 안 올렸으면 먼저 올린다
   if (!view.dirty) return true;
   const c = view.mode==='case' ? (view.draft || cases.find(x=>x.id===view.id)) : null;
@@ -843,6 +916,7 @@ async function openCase(id){
 }
 function render(){
   if (view.mode!=='cmp') cmpCleanup();   // 쪽 나란히에 연 PDF 를 비교 화면 밖에서는 닫는다
+  if (view.mode!=='esign') esCleanup();   // 전자계약 화면에서 연 PDF 도
   if (drawMode && view.mode!=='case') setDraw(false);
   renderList(); requestAnimationFrame(syncTopActs);
   if (npop.h!=null) closeNotePop();
@@ -852,6 +926,7 @@ function render(){
   if (view.mode==='list'){ renderHome(main); window.scrollTo(0,0); return; }
   if (view.mode==='edit'){ renderEdit(main); window.scrollTo(0,0); return; }
   if (view.mode==='help'){ renderHelp(main); window.scrollTo(0,0); return; }
+  if (view.mode==='esign'){ const c0=cases.find(x=>x.id===view.id); if (!c0 || !c0.loaded || !isPdf(c0)){ view.mode='case'; } else { renderEsign(main, c0); window.scrollTo(0,0); return; } }   // 전자계약(2026-12-21)
   if (view.mode==='cmp'){ const c0=cases.find(x=>x.id===view.id); if (!c0 || !c0.loaded){ view.mode='case'; } else { renderCompare(main, c0); window.scrollTo(0,0); return; } }   // 문서를 내려 보다가 들어와도 위가 상단 바에 가려지지 않게
   let c = view.draft || cases.find(x=>x.id===view.id);
   if (!c){ view.mode='list'; renderHome(main); return; }
@@ -940,7 +1015,7 @@ function renderHelp(main){
 function headHtml(c, statsHtml, toolsHtml){
   const isDraft = !!view.draft;
   return `<div class="eyebrow"><span class="chip ${isPdf(c)?'pdf':''}">${isPdf(c)?'PDF 문서':(c.type==='word'?'Word':(isHtmlDoc(c)?'HTML':'텍스트'))}</span>${c.lock?'<span class="chip" title="문서 비밀번호 있음">🔒 잠김</span>':''}${Array.isArray(c.vis)?`<span class="chip" title="지정된 뷰어만 봄">👁 ${c.vis.length}명 지정</span>`:''}${c.client?`<span title="이 글을 보낸 사람">의뢰인 ${esc(c.client)}</span>`:''}${c.owner?`<span class="own" title="이 문서를 올린 사람" style="--nc:${userColor('', c.owner)||'var(--ink-3)'}">올린이 ${esc(userLabel('', c.owner))}</span>`:''}<span>${esc(fmtWhen(c))}</span>${isDraft?'<span class="chip" style="color:var(--del)">저장 전</span>':''}</div>
-    <h2>${esc(c.title||'(제목 없음)')}<span class="hbtns">${verChip(c)}${editable() ? `<button class="btn small" id="editCase">정보 수정</button>${(isPdf(c)&&c.fromImg)?`<button class="btn small" id="pgMgr" title="쪽을 더하고(그림 여러 장) 바꾸고 지우고 순서를 바꿉니다 — 새 버전 없이 지금 버전 안에서. 메모·선은 쪽을 따라갑니다">쪽 관리</button>`:''}${isPdf(c)?`<button class="btn small" id="ocrBtn" title="캡처본 PDF 처럼 글자층이 없는 문서의 글자를 인식해 드래그할 수 있게 합니다">${c.ocr?'글자 다시 인식':'글자 인식(OCR)'}</button><button class="btn small" id="cropBtn" title="캡처 PDF 의 좌우·위아래 빈 여백을 덜어내고 가운데만 보여 줍니다. 원본 파일과 메모 자리는 그대로입니다">여백 잘라내기${hasCrop(c)?' ✓':''}</button>`:''}` : ''}<button class="btn small" id="copyLink">링크 복사</button>${editable() ? `<button class="btn small" id="newVer" title="고친 글을 새 버전으로 올립니다. 이전 버전과 그 메모는 그대로 남고, 새 버전은 빈 메모로 시작합니다">이 문서 새 버전 올리기</button>` : ''}${(c.versions||[]).length ? `<button class="btn small" id="verCmp" title="두 버전을 문장 단위로 나란히 놓고 바뀐 곳만 칠합니다">버전 비교</button>` : ''}${roVer ? `<button class="btn small primary" id="verBack">현재 버전으로</button>` : ((editable() && (c.versions||[]).length) ? `<button class="btn small danger" id="verDrop" title="지금 버전을 지우고 직전 버전으로 되돌립니다">현재 버전 삭제</button>` : '')}${isPdf(c) ? `<button class="btn small" id="dlPdf" title="저장된 원본 PDF 를 그대로 내려받습니다">원본 PDF 내려받기</button>` : ''}</span></h2>
+    <h2>${esc(c.title||'(제목 없음)')}<span class="hbtns">${verChip(c)}${editable() ? `<button class="btn small" id="editCase">정보 수정</button>${(isPdf(c)&&c.fromImg)?`<button class="btn small" id="pgMgr" title="쪽을 더하고(그림 여러 장) 바꾸고 지우고 순서를 바꿉니다 — 새 버전 없이 지금 버전 안에서. 메모·선은 쪽을 따라갑니다">쪽 관리</button>`:''}${isPdf(c)?`<button class="btn small" id="ocrBtn" title="캡처본 PDF 처럼 글자층이 없는 문서의 글자를 인식해 드래그할 수 있게 합니다">${c.ocr?'글자 다시 인식':'글자 인식(OCR)'}</button><button class="btn small" id="cropBtn" title="캡처 PDF 의 좌우·위아래 빈 여백을 덜어내고 가운데만 보여 줍니다. 원본 파일과 메모 자리는 그대로입니다">여백 잘라내기${hasCrop(c)?' ✓':''}</button>`:''}` : ''}<button class="btn small" id="copyLink">링크 복사</button>${editable() ? `<button class="btn small" id="newVer" title="고친 글을 새 버전으로 올립니다. 이전 버전과 그 메모는 그대로 남고, 새 버전은 빈 메모로 시작합니다">이 문서 새 버전 올리기</button>` : ''}${(c.versions||[]).length ? `<button class="btn small" id="verCmp" title="두 버전을 문장 단위로 나란히 놓고 바뀐 곳만 칠합니다">버전 비교</button>` : ''}${roVer ? `<button class="btn small primary" id="verBack">현재 버전으로</button>` : ((editable() && (c.versions||[]).length) ? `<button class="btn small danger" id="verDrop" title="지금 버전을 지우고 직전 버전으로 되돌립니다">현재 버전 삭제</button>` : '')}${isPdf(c) ? `<button class="btn small" id="dlPdf" title="저장된 원본 PDF 를 그대로 내려받습니다">원본 PDF 내려받기</button>` : ''}${(isPdf(c) && editable() && !roVer && !isDraft && (cfg.esign || c.esign || (me&&me.role==='admin'))) ? `<button class="btn small" id="esignBtn" title="이 PDF 로 전자계약을 맺습니다: 서명할 사람과 서명 칸을 정해 보내면, 받는 분은 이메일 인증 뒤 서명합니다">${esc(esBtnLabel(c))}</button>` : ''}</span></h2>
     <div class="stats">${statsHtml}</div>
     <div class="tools">${toolsHtml}
       <span class="zoom" title="Ctrl+휠로도 됩니다"><button id="zoomOut" aria-label="축소">−</button><button class="z" id="zoomReset" title="100%로">${Math.round((isPdf(c)?zoom.pdf:zoom.text)*100)}%</button><button id="zoomIn" aria-label="확대">+</button></span>
@@ -2078,8 +2153,8 @@ function renderDocCase(main, c){ if (renderDocCase._last!==c.id){ jumpCur=null; 
   if (isPdf(c)) loadPdf(c).catch(e=>{ $('#doc').innerHTML = `<div class="pdfmsg">PDF를 열지 못했습니다: ${esc(e.message||e)}</div>`; });
   else { pdfState=null; if (editable()) bindTextSelection($('#doc'), c); }
 }
-function refreshPdfHead(c){
-  const head=$('.head'); if (!head) return; curNames=c.pnames||[]; if (ptab>(c.pages||0)) ptab=0;
+function refreshPdfHead(c){   // 전자계약 화면이면 손대지 않는다: 문서를 열자마자 전자계약으로 가면 늦게 끝난 loadPdf 가 그 화면 제목 줄을 문서 것으로 덮었다(12.21 t53)
+  const head=$('.head'); if (!head || view.mode==='esign' || head.classList.contains('es-head')) return; curNames=c.pnames||[]; if (ptab>(c.pages||0)) ptab=0;
   const n=k=>c.marks.filter(m=>m.kind===k).length;
   const hidden = document.body.classList.contains('hide-marks');
   const canEdit = editable();
@@ -2099,7 +2174,7 @@ function refreshPdfHead(c){
     + `<div class="hint">원본 그대로${canEdit?' · 글자를 드래그하면 삭제·바꾸기·메모, 그림 부분은 네모로 끌면 영역 메모 (Alt+1/2/3)':''} · Ctrl+휠 확대·축소 · 메모 이동 Alt+↑/↓ (Alt+Q/X 도 됨)${isPdf(c)?' · 쪽 이동 Alt+W/S, 번호 Alt+G':''}${(isPdf(c)&&canEdit)?' · 선 그리기 Alt+P(그은 선 우클릭 = 메모)':''}${(isPdf(c)&&c.fromImg)?' · 그림을 누르면 새 탭에 크게':''} · 메모 서식: 굵게 Ctrl+B · 기울임 Ctrl+I · 밑줄 Ctrl+U · 취소선 Ctrl+Shift+X${canEdit?' · 찾아 바꾸기 Ctrl+H':''}</div>`;
   if (hasTabs(c)){ head.insertAdjacentHTML('beforeend', ptabsHtml(c)); head.querySelectorAll('#ptabs [data-pt]').forEach(b=>b.addEventListener('click', ()=>setPtab(c, +b.dataset.pt))); }   // 쪽 탭(층별)
   { const dm=$('#docMore'); if (dm) dm.addEventListener('click', ()=>openFold(dm, head, null, '')); }
-  { const fb=$('#freeBtn'); if (fb) fb.addEventListener('click', ()=>freeMemoMenu(c)); const fr=$('#findRepBtn'); if (fr) fr.addEventListener('click', ()=>findReplace(c)); const pm=$('#pgMgr'); if (pm) pm.addEventListener('click', ()=>pageManager(c)); }
+  { const fb=$('#freeBtn'); if (fb) fb.addEventListener('click', ()=>freeMemoMenu(c)); const fr=$('#findRepBtn'); if (fr) fr.addEventListener('click', ()=>findReplace(c)); const pm=$('#pgMgr'); if (pm) pm.addEventListener('click', ()=>pageManager(c)); const eb=$('#esignBtn'); if (eb) eb.addEventListener('click', ()=>openEsign(c)); }
   $('#toggleMarks').addEventListener('click', ()=>{ document.body.classList.toggle('hide-marks'); if (drawMode && document.body.classList.contains('hide-marks')) setDraw(false); refreshPdfHead(c); });
   $('#modeDoc').addEventListener('click', ()=>{ pdfListMode=false; textRevMode=false; refreshPdfHead(c); });
   $('#modeList').addEventListener('click', ()=>{ collectMarks(c); pdfListMode=true; textRevMode=false; refreshPdfHead(c); });
@@ -2483,14 +2558,14 @@ function showKeyFail(){ showCard('keyfail', `<b>이 문서는 저장할 수 없�
 // 그래서 쪽 관리·새 버전·정보 수정 전에 열어 둔 창에서 메모만 저장해도 그 칸들이 옛 값으로 되돌아갔다(버전 목록이 빠지면 옛 버전 메모까지 사라진다).
 // 이제 칸마다 「기준(연 시점이나 마지막 합친 때의 깃헙) · 내 것 · 깃헙 최신」을 견줘, 나는 안 바꾸고 남만 바꾼 칸은 깃헙 것을 받는다. 둘 다 바꿨으면 내 것.
 // PDF 는 칸이 아니라 파일이라 pdfRev(PDF 를 올릴 때마다 새 값)로 바뀜을 알고, 바뀌었으면 새 PDF 를 받아 화면을 다시 그린다.
-const DOC_F=['pages','pnames','fromImg','crop','ocr','ocrAt','srcName','versions','carried','src','html','htmlSrc','pdfRev','title','client','type'];
+const DOC_F=['pages','pnames','fromImg','crop','ocr','ocrAt','srcName','versions','carried','src','html','htmlSrc','pdfRev','title','client','type','esign'];
 const DOC_PDF_F=['pdfRev','pages','pnames','ocr','ocrAt','srcName','fromImg'];   // PDF 를 바꾸는 중(pdfDirty)이면 이 칸들은 내 것이 이긴다
-const DOC_F_DEF={pages:0, pnames:[], ocr:null, ocrAt:'', srcName:'', versions:[], carried:[], src:'', html:'', htmlSrc:'', pdfRev:'', title:'', client:'', type:'text'};
+const DOC_F_DEF={pages:0, pnames:[], ocr:null, ocrAt:'', srcName:'', versions:[], carried:[], src:'', html:'', htmlSrc:'', pdfRev:'', title:'', client:'', type:'text', esign:null};
 function dfv(o, f){ let v=o?o[f]:undefined;   // 저장될 꼴로 맞춘 값(JSON 글자) — 빠진 칸과 빈 값을 같게 본다
   if (f==='fromImg') v=!!v; else if (f==='crop') v=(o && hasCrop(o)) ? cropOf(o) : null; else if (v===undefined || v===null || v==='') v=DOC_F_DEF[f];
   return JSON.stringify(v); }
 function baseDocF(o){ const b={}; for (const f of DOC_F) b[f]=dfv(o, f); return b; }
-const DOC_F_LAB={pages:'쪽', pnames:'쪽 이름', pdfRev:'쪽', fromImg:'쪽', versions:'버전', carried:'버전', src:'본문', html:'본문', htmlSrc:'본문', type:'본문', title:'제목', client:'의뢰인', crop:'여백', ocr:'글자 인식', ocrAt:'글자 인식', srcName:'원본 이름'};
+const DOC_F_LAB={pages:'쪽', pnames:'쪽 이름', pdfRev:'쪽', fromImg:'쪽', versions:'버전', carried:'버전', src:'본문', html:'본문', htmlSrc:'본문', type:'본문', title:'제목', client:'의뢰인', crop:'여백', ocr:'글자 인식', ocrAt:'글자 인식', srcName:'원본 이름', esign:'전자계약'};
 function docNewLabel(fs){ return [...new Set((fs||[]).map(f=>DOC_F_LAB[f]||f))].join(', '); }
 async function mergeDocFields(c, r){
   if (!c._bf) return [];
@@ -2511,8 +2586,8 @@ async function mergeDocFields(c, r){
 // 그 뒤의 판이 더한 칸(선 inks, 쪽 이름 pnames 같은 것)이 통째로 빠졌다(2026-10-08 확인, 2026-12-20 고침).
 // 모르는 칸은 늘 「방금 읽은 깃헙 최신」에서 통째로 다시 받는다(합치지 않음) → 새 판이 어떤 칸을 지웠으면 여기서도 같이 사라진다.
 // ⚠ 새 칸을 더하면 아래 이름 목록에도 넣을 것. 안 넣으면 이 판은 그 칸을 「모르는 칸」으로 보고 내가 고친 값 대신 깃헙 값을 싣는다.
-const PL_KNOWN=new Set(['marks','note','pages','pnames','fromImg','inks','crop','noteSegs','noteMt','ocr','ocrAt','srcName','versions','carried','src','html','htmlSrc']);
-const OUT_KNOWN=new Set(['id','title','date','ts','type','client','n','lock','vis','owner','ver','wrap','uw','ct']);
+const PL_KNOWN=new Set(['marks','note','pages','pnames','fromImg','inks','crop','noteSegs','noteMt','ocr','ocrAt','srcName','versions','carried','src','html','htmlSrc','esign']);
+const OUT_KNOWN=new Set(['id','title','date','ts','type','client','n','lock','vis','owner','ver','wrap','uw','ct','es']);
 function extrasOf(o, known){ const x={}; if (o && typeof o==='object') for (const k of Object.keys(o)) if (!known.has(k)) x[k]=o[k]; return x; }
 function keepExtras(c, pl, d){ c._xpl=extrasOf(pl, PL_KNOWN); c._xout=extrasOf(d, OUT_KNOWN); }
 async function mergeRemote(c){
@@ -4674,6 +4749,365 @@ async function loadTextFile(file, target, msgEl){
   } catch(e){ msgEl.textContent = '실패: ' + e.message; }
 }
 
+// ══════════════ 전자계약(2026-12-21, 대표님 요청 「모두싸인 같은 것」) ══════════════
+// PDF 문서 → 서명할 사람과 서명 칸 → 서명 요청(중계 = 구글 앱스 스크립트, esign/relay.gs) → 서명자는 sign.html 에서 이메일 인증 뒤 서명
+// → 모두 서명하면 완료본(서명을 얹은 PDF + 전자서명 확인서 쪽)을 만들어 중계가 모든 분께 메일로 보낸다.
+// 계약서 PDF 는 docs/sign/{계약 id}.pdf.enc 에 「HKDF(링크 반쪽 k + 중계 반쪽 half)」 열쇠로 싸 둔다 → 공개 저장소만 봐도, 링크만 새도 못 연다.
+// 두 반쪽은 이 문서(c.esign, 문서 열쇠로 암호화)에도 들어 있다. 이 문서를 열 수 있는 사람은 어차피 계약서 원본을 보므로 잃을 것이 없다.
+// 휴대폰 본인확인은 자리만(중계가 phoneReady 를 주면 켜진다). 설정은 config.json 의 esign:{url, k(관리 열쇠를 편집자키 Ke 로 쌈)}.
+let esW=null, esDirty=false, esSel=null, esPlace=null, esStat=null, esIO=null, esPdfDoc=null, esBusy=false, esPhone=false, esDrag=null;
+const ES_COL=['#2D5BB9','#C4342D','#2E7D4F','#B8860B','#8E24AA','#00838F','#6D4C41','#455A64'];
+const ES_T={sign:'서명', text:'글 입력', date:'날짜(자동)'};
+const ES_ST={sent:'대기', opened:'열어 봄', verified:'인증함', signed:'서명함', declined:'거절함'};
+const ES_PT={sign:[140,48], text:[170,20], date:[110,20]};   // 칸 기본 크기(PDF pt)
+const ES_ERR={not_admin:'관리 열쇠가 맞지 않습니다. 「서명 서버 연결」을 다시 해 주세요', phone_not_ready:'휴대폰 본인확인은 아직 준비 중입니다', exists:'같은 번호의 계약이 이미 있습니다',
+  no_signer:'서명할 사람이 없습니다', closed:'이미 끝났거나 취소된 계약입니다', not_all_signed:'아직 서명하지 않은 분이 있습니다', hash_mismatch:'계약서 지문이 맞지 않습니다', busy:'서버가 바쁩니다. 잠시 뒤 다시 눌러 주세요',
+  no_env:'서버에서 이 계약을 찾지 못했습니다', already_done:'이미 끝난 계약입니다', canceled:'취소된 계약입니다', bad_link:'서명 링크가 이상합니다', env_too_big:'계약 정보가 너무 큽니다(칸을 줄여 주세요)'};
+const esErr = k => { k=String(k||''); if (ES_ERR[k]) return ES_ERR[k]; if (/^bad_email/.test(k)) return '메일 주소가 이상합니다: '+k.split(': ')[1]; if (/quota|too many times/i.test(k)) return '오늘 보낼 수 있는 메일 수를 넘었습니다(구글 한도)'; return '서버가 처리하지 못했습니다 ('+k+')'; };
+const b64u = u8 => b64(u8).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+const ub64u = s => ub64(String(s).replace(/-/g,'+').replace(/_/g,'/')+'==='.slice((String(s).length+3)%4));
+async function sha256hex(u8){ return [...new Uint8Array(await crypto.subtle.digest('SHA-256', u8))].map(b=>b.toString(16).padStart(2,'0')).join(''); }
+async function esKey(e){ const ikm=new Uint8Array(64); ikm.set(ub64u(e.k)); ikm.set(ub64u(e.half), 32); const km=await crypto.subtle.importKey('raw', ikm, 'HKDF', false, ['deriveKey']);
+  return crypto.subtle.deriveKey({name:'HKDF', hash:'SHA-256', salt:te.encode(e.id), info:te.encode('sndocs-esign-v1')}, km, {name:'AES-GCM', length:256}, false, ['encrypt','decrypt']); }
+const esKst = iso => { if (!iso) return ''; const t=Date.parse(iso); if (isNaN(t)) return String(iso); const d=new Date(t+9*3600e3); const z=n=>String(n).padStart(2,'0'); return `${d.getUTCFullYear()}.${z(d.getUTCMonth()+1)}.${z(d.getUTCDate())} ${z(d.getUTCHours())}:${z(d.getUTCMinutes())}:${z(d.getUTCSeconds())}`; };
+const esShort = iso => esKst(iso).slice(5, 16);
+function esUa(u){ u=String(u||''); const b=/SamsungBrowser/.test(u)?'삼성 인터넷':/Whale/.test(u)?'웨일':/Edg\//.test(u)?'엣지':/KAKAOTALK/i.test(u)?'카카오톡':/NAVER/.test(u)?'네이버 앱':/Firefox/.test(u)?'파이어폭스':/Chrome\//.test(u)?'크롬':/Safari/.test(u)?'사파리':'브라우저';
+  const o=/Android/.test(u)?'안드로이드':/iPhone|iPad/.test(u)?'iOS':/Windows/.test(u)?'윈도우':/Mac OS/.test(u)?'맥':/Linux/.test(u)?'리눅스':''; return o ? `${b} · ${o}` : b; }
+function esSignedN(e){ return (e.signers||[]).filter(s=>e.sig && e.sig[s.id] && e.sig[s.id].st==='signed').length; }
+function esMeta(c){ const e=c.esign; if (!e) return null; return {st:e.st, s:esSignedN(e), n:(e.signers||[]).length}; }
+function esChip(m){ if (!m) return ''; if (m.st==='done') return '계약 완료'; if (m.st==='canceled') return '계약 취소'; if (m.st==='draft') return '계약 준비'; return `서명 ${m.s}/${m.n}`; }
+function esBtnLabel(c){ const m=esMeta(c); return m ? `전자계약 · ${esChip(m)}` : '전자계약'; }
+const esConn = () => !!(cfg && cfg.esign && cfg.esign.url && cfg.esign.k);
+async function esAdm(){ if (!esConn()) throw new Error('전자서명 서버가 아직 연결되지 않았습니다'); if (!Ke) throw new Error('편집자만 쓸 수 있습니다'); return td.decode(await decB(Ke, ub64(cfg.esign.k))); }
+async function esCall(a, o, url, adm){
+  url = url || (cfg && cfg.esign && cfg.esign.url); if (!url) throw new Error('전자서명 서버가 아직 연결되지 않았습니다');
+  const body=Object.assign({a}, o||{}); body.adm = (typeof adm==='string') ? adm : await esAdm();
+  let r; try { r=await fetch(url, {method:'POST', body:JSON.stringify(body), redirect:'follow'}); } catch(x){ throw new Error('전자서명 서버에 닿지 못했습니다'); }
+  let j; try { j=await r.json(); } catch(x){ throw new Error('전자서명 서버 답을 읽지 못했습니다 ('+r.status+')'); }
+  if (!j.ok) throw Object.assign(new Error(esErr(j.err)), {code:j.err}); return j;
+}
+function esNew(c){ let nt=''; try { nt=localStorage.getItem('redpen.esNotify')||''; } catch(x){}
+  return {id:'e'+b64u(crypto.getRandomValues(new Uint8Array(9))), st:'draft', title:c.title||'', from:'SN아카데미', msg:'', days:14, notify:nt, signers:[{id:'s1', name:'', email:'', phone:'', phoneAuth:false}], fields:[]}; }
+const esCol = (e, sid) => ES_COL[Math.max(0, (e.signers||[]).findIndex(s=>s.id===sid)) % ES_COL.length];
+const esName = (e, sid) => { const i=(e.signers||[]).findIndex(s=>s.id===sid); const s=e.signers[i]; return s ? (s.name||`서명자 ${i+1}`) : '(지운 사람)'; };
+const esLink = (e, s) => new URL('sign.html', location.href.split('#')[0].split('?')[0]).href + `#e=${e.id}&s=${s.id}&k=${e.k}`;
+function esCleanup(){ if (esIO){ try { esIO.disconnect(); } catch(x){} esIO=null; } if (esPdfDoc){ try { esPdfDoc.destroy(); } catch(x){} esPdfDoc=null; } esDrawPages.tok=null; document.body.classList.remove('es-placing'); }
+async function openEsign(c){
+  if (!(await leaveOk())) return;
+  esW=null; esDirty=false; esSel=null; esPlace=null; esStat=null;
+  view={mode:'esign', id:c.id, draft:null, dirty:false, show:'side'}; location.hash='case='+c.id; render();
+}
+async function esLeaveOk(){
+  if (view.mode!=='esign' || !esDirty) return true;
+  const c=cases.find(x=>x.id===view.id);
+  const ch=await ask3('전자계약에 저장하지 않은 것이 있습니다.', c ? '저장하고 이동' : null);
+  if (ch==='cancel') return false;
+  if (ch==='save'){ const ok=await esCommit(c, esW, true); if (!ok) return false; }
+  esW=null; esDirty=false; return true;
+}
+function esMark(){ esDirty=true; const b=$('#esSave'); if (b) b.disabled=false; }
+// 고친 계약 정보를 문서에 넣고 저장한다(saveDoc 이 다른 창과 합치고 암호화해 올린다). 전자계약 화면은 saveDoc 뒤 제 손으로 다시 그린다
+async function esCommit(c, e, quiet){
+  const o=JSON.parse(JSON.stringify(e)); delete o._doc; c.esign=o;
+  const ok=await saveDoc(c);
+  if (ok){ esDirty=false; esW=JSON.parse(JSON.stringify(c.esign)); esW._doc=c.id; }
+  if (!quiet && view.mode==='esign' && view.id===c.id) render();
+  return ok;
+}
+function renderEsign(main, c){
+  if (!esW || esW._doc!==c.id){ esW = c.esign ? JSON.parse(JSON.stringify(c.esign)) : esNew(c); esW._doc=c.id; }
+  const e=esW, admin=!!(me && me.role==='admin'), stLab={draft:'준비 중', sent:'서명 받는 중', done:'계약 완료', canceled:'취소함'}[e.st]||e.st;
+  main.innerHTML=`<div class="head es-head"><div class="eyebrow"><span class="chip pdf">전자계약</span><span>${esc(c.title||'')}</span><span class="chip">${esc(stLab)}</span></div>
+    <h2>전자계약 <span class="hbtns"><button class="btn small primary" id="esBack">문서로 돌아가기</button>${admin?`<button class="btn small" id="esSrv" title="구글 앱스 스크립트로 올린 서명 서버의 주소와 관리 열쇠">${esConn()?'서명 서버 연결 바꾸기':'서명 서버 연결'}</button>`:''}</span></h2>
+    <div class="hint">${e.st==='draft'?'오른쪽에서 서명할 사람을 넣고, 칸 종류를 고른 뒤 왼쪽 쪽 위를 누르면 서명 칸이 놓입니다. 칸은 끌어 옮기고 오른쪽 아래 모서리로 크기를 바꿉니다(Delete 로 지움, 방향키로 조금씩).':e.st==='sent'?'서명할 분들은 메일의 링크를 열어 이메일 인증번호로 본인 확인을 한 뒤 서명합니다. 모두 서명하면 「완료본 만들어 보내기」를 누르세요.':e.st==='done'?'완료본(서명을 넣은 PDF + 전자서명 확인서)을 모든 분께 메일로 보냈습니다.':'취소한 계약입니다. 같은 사람과 칸으로 다시 보낼 수 있습니다.'}</div></div>
+    <div class="esgrid"><div class="espages" id="esPages"><p class="msg" style="padding:20px">계약서를 여는 중…</p></div><aside class="esside" id="esSide"></aside></div>`;
+  $('#esBack').addEventListener('click', async ()=>{ if (!(await esLeaveOk())) return; esW=null; view={mode:'case', id:c.id, draft:null, dirty:false, show:'side'}; render(); });
+  { const sv=$('#esSrv'); if (sv) sv.addEventListener('click', ()=>esServerDialog()); }
+  esSide(c); esDrawPages(c);
+  if (esConn()){ if (e.st==='sent' || (e.st==='done' && !esStat)) esRefresh(c, true); else if (e.st==='draft' && !esRefresh.pinged){ esRefresh.pinged=1; esCall('ping', {}).then(r=>{ esPhone=!!r.phoneReady; if (view.mode==='esign') esSide(c); }).catch(()=>{}); } }
+}
+// ── 오른쪽 판 ──
+function esSide(c){
+  const box=$('#esSide'); if (!box) return; const e=esW;
+  const srvWarn = esConn() ? '' : `<div class="es-warn">전자서명 서버가 아직 연결되지 않았습니다. ${me&&me.role==='admin'?'위의 「서명 서버 연결」에서 주소와 관리 열쇠를 넣어 주세요.':'관리자에게 연결을 부탁해 주세요.'} 칸 놓기와 임시 저장은 지금도 됩니다.</div>`;
+  if (e.st==='draft'){
+    const sRow=(s,i)=>`<div class="es-s" data-s="${esc(s.id)}" style="--sc:${ES_COL[i%ES_COL.length]}"><span class="dot"></span><input class="es-in" data-k="name" placeholder="이름" value="${esc(s.name)}" aria-label="이름"><button class="x" data-sdel title="이 사람과 그 칸 지우기" aria-label="지우기">×</button>
+      <span></span><input class="es-in" data-k="email" type="email" placeholder="이메일 (인증번호를 받을 주소)" value="${esc(s.email)}" aria-label="이메일"><span></span>
+      <span></span><div class="es-ph"><input class="es-in" data-k="phone" placeholder="휴대폰 (선택)" value="${esc(s.phone||'')}" aria-label="휴대폰"><label title="${esPhone?'이메일 인증 뒤 휴대폰 본인확인(명의)까지 받습니다':'본인확인 업체를 연결한 뒤 쓸 수 있습니다'}"><input type="checkbox" data-k="phoneAuth" ${s.phoneAuth?'checked':''} ${esPhone?'':'disabled'}> 휴대폰 본인확인 추가${esPhone?'':' <small>(준비 중)</small>'}</label></div><span></span></div>`;
+    const cnt=sid=>e.fields.filter(f=>f.sid===sid);
+    const f=e.fields.find(x=>x.id===esSel);
+    box.innerHTML=`${srvWarn}<h4>1. 서명할 사람</h4>${e.signers.map(sRow).join('')}<button class="btn small" id="esAddS">+ 서명할 사람 더하기</button>
+      <h4>2. 서명 칸 놓기</h4><div class="es-who">${e.signers.map((s,i)=>`<button class="es-pick" data-sid="${esc(s.id)}" style="--sc:${ES_COL[i%ES_COL.length]}" aria-pressed="${esPick()===s.id}">${esc(s.name||`서명자 ${i+1}`)}</button>`).join('')}</div>
+      <div class="es-types">${['sign','text','date'].map(t=>`<button class="btn small${esPlace&&esPlace.t===t?' on':''}" data-t="${t}">${ES_T[t]}</button>`).join('')}</div>
+      <p class="es-tip">${esPlace?`<b>${esc(esName(e, esPlace.sid))}</b>의 「${ES_T[esPlace.t]}」 칸을 놓을 자리를 왼쪽 쪽 위에서 누르세요 (Esc 취소).`:'누구의 칸인지 고르고 종류를 누른 뒤 쪽 위를 누르세요. 날짜 칸은 서명한 날이 저절로 들어갑니다.'}</p>
+      ${f?`<div class="es-selbox" style="--sc:${esCol(e, f.sid)}"><div><b>고른 칸</b> · ${esc(ES_T[f.t])} · ${f.p}쪽</div>
+        <label>누구 칸 <select data-fk="sid">${e.signers.map((s,i)=>`<option value="${esc(s.id)}" ${s.id===f.sid?'selected':''}>${esc(s.name||`서명자 ${i+1}`)}</option>`).join('')}</select></label>
+        ${f.t==='text'?`<label>이름표 <input data-fk="label" value="${esc(f.label||'')}" placeholder="예: 주소, 생년월일"></label><label class="ck"><input type="checkbox" data-fk="req" ${f.req!==false?'checked':''}> 꼭 채워야 함</label>`:''}
+        <button class="btn small danger" id="esFDel">칸 지우기</button></div>`:''}
+      <div class="es-sum">${e.signers.map((s,i)=>{ const fs=cnt(s.id); return `<span style="--sc:${ES_COL[i%ES_COL.length]}"><i></i>${esc(s.name||`서명자 ${i+1}`)} 서명 ${fs.filter(x=>x.t==='sign').length} · 글 ${fs.filter(x=>x.t==='text').length} · 날짜 ${fs.filter(x=>x.t==='date').length}</span>`; }).join('')}</div>
+      <h4>3. 보내기</h4>
+      <label class="es-l">보내는 곳 <input class="es-in" id="esFrom" value="${esc(e.from||'')}"></label>
+      <label class="es-l">계약 이름(메일 제목) <input class="es-in" id="esTitle" value="${esc(e.title||'')}"></label>
+      <label class="es-l">요청 메일에 덧붙일 말 <textarea class="es-in" id="esMsgIn" rows="3" placeholder="(선택)">${esc(e.msg||'')}</textarea></label>
+      <label class="es-l">서명 기한 <select id="esDays">${[3,7,14,30].map(d=>`<option value="${d}" ${+e.days===d?'selected':''}>${d}일</option>`).join('')}</select></label>
+      <label class="es-l">진행 알림 받을 메일 <input class="es-in" id="esNotify" type="email" value="${esc(e.notify||'')}" placeholder="모두 서명, 거절 때 알림 (선택)"></label>
+      <div class="es-acts"><button class="btn small" id="esSave" ${esDirty?'':'disabled'}>임시 저장</button><button class="btn small primary" id="esSend" ${esConn()?'':'disabled'}>서명 요청 보내기</button></div>
+      <p class="msg" id="esOut"></p>${esPrevHtml(e)}`;
+    box.querySelectorAll('.es-s .es-in, .es-s input[type=checkbox]').forEach(inp=>inp.addEventListener(inp.type==='checkbox'?'change':'input', ()=>{ const s=e.signers.find(x=>x.id===inp.closest('.es-s').dataset.s); if (!s) return; const k=inp.dataset.k; s[k] = inp.type==='checkbox' ? inp.checked : inp.value; esMark(); if (k==='name'){ esPaintFields(); box.querySelectorAll(`.es-pick[data-sid="${s.id}"]`).forEach(b=>b.textContent=s.name||'서명자'); } }));
+    box.querySelectorAll('[data-sdel]').forEach(b=>b.addEventListener('click', async ()=>{ const sid=b.closest('.es-s').dataset.s; const n=e.fields.filter(f=>f.sid===sid).length;
+      if (e.signers.length<=1){ toast('서명할 사람은 한 명 이상이어야 합니다'); return; }
+      if (n && !(await ask(`이 사람의 서명 칸 ${n}개도 함께 지웁니다.`, '지우기'))) return;
+      e.signers=e.signers.filter(s=>s.id!==sid); e.fields=e.fields.filter(f=>f.sid!==sid); if (esPlace&&esPlace.sid===sid) esPlace=null; esSel=null; esMark(); esSide(c); esPaintFields(); }));
+    $('#esAddS').addEventListener('click', ()=>{ const n=Math.max(0, ...e.signers.map(s=>+String(s.id).slice(1)||0))+1; e.signers.push({id:'s'+n, name:'', email:'', phone:'', phoneAuth:false}); esMark(); esSide(c); const ins=box.querySelectorAll('.es-s .es-in[data-k="name"]'); if (ins.length) ins[ins.length-1].focus(); });
+    box.querySelectorAll('.es-pick').forEach(b=>b.addEventListener('click', ()=>{ esPickSid=b.dataset.sid; if (esPlace) esPlace.sid=b.dataset.sid; esSide(c); }));
+    box.querySelectorAll('.es-types [data-t]').forEach(b=>b.addEventListener('click', ()=>{ const t=b.dataset.t; esPlace = (esPlace && esPlace.t===t) ? null : {t, sid:esPick()}; document.body.classList.toggle('es-placing', !!esPlace); esSide(c); }));
+    if (f){ box.querySelectorAll('[data-fk]').forEach(inp=>inp.addEventListener(inp.type==='checkbox'||inp.tagName==='SELECT'?'change':'input', ()=>{ const k=inp.dataset.fk; f[k] = inp.type==='checkbox' ? inp.checked : inp.value; esMark(); esPaintFields(); if (k==='sid') esSide(c); }));
+      $('#esFDel').addEventListener('click', ()=>esDelField(c)); }
+    const bindV=(id, k, num)=>{ const el=$('#'+id); el.addEventListener(el.tagName==='SELECT'?'change':'input', ()=>{ e[k] = num ? +el.value : el.value; esMark(); }); };
+    bindV('esFrom','from'); bindV('esTitle','title'); bindV('esMsgIn','msg'); bindV('esDays','days',1); bindV('esNotify','notify');
+    $('#esSave').addEventListener('click', async ()=>{ const ok=await esCommit(c, e); if (ok) toast('전자계약을 임시 저장했습니다'); });
+    $('#esSend').addEventListener('click', ()=>esSend(c));
+    esPrevBind(c, e);
+    return;
+  }
+  // 보낸 뒤 · 끝난 뒤 · 취소한 뒤
+  const S=(esStat && esStat.env) ? esStat.env : null;
+  const sg=e.signers.map((s,i)=>{ const live=S ? S.signers.find(x=>x.id===s.id) : null; const st=live ? live.st : ((e.sig&&e.sig[s.id]&&e.sig[s.id].st)||'sent'); const at=live ? live.at : ((e.sig&&e.sig[s.id]&&e.sig[s.id].at)||{});
+    return `<div class="es-sg" data-s="${esc(s.id)}" style="--sc:${ES_COL[i%ES_COL.length]}"><div class="es-sgh"><span class="dot"></span><b>${esc(s.name)}</b><span class="es-st ${st}">${ES_ST[st]||st}</span></div>
+      <div class="es-sgm">${esc(s.email)}${s.phoneAuth?' · 휴대폰 본인확인':''}</div>
+      <div class="es-sgt">${at.sent?`요청 ${esShort(at.sent)}`:''}${at.opened?` · 열어 봄 ${esShort(at.opened)}`:''}${at.verified?` · 인증 ${esShort(at.verified)}`:''}${at.signed?` · <b>서명 ${esShort(at.signed)}</b>`:''}${at.declined?` · 거절 ${esShort(at.declined)}`:''}</div>
+      ${live&&live.reason?`<div class="es-sgm">거절 까닭: ${esc(live.reason)}</div>`:''}
+      ${e.st==='sent'&&st!=='signed'&&st!=='declined'?`<div class="es-sga"><button class="btn small" data-copy>링크 복사</button><button class="btn small" data-remind>요청 메일 다시 보내기</button></div>`:''}</div>`; }).join('');
+  const all = e.signers.length && e.signers.every(s=>{ const live=S?S.signers.find(x=>x.id===s.id):null; return (live?live.st:(e.sig&&e.sig[s.id]&&e.sig[s.id].st))==='signed'; });
+  const log = (esStat && esStat.log) || [];
+  box.innerHTML=`${srvWarn}<h4>${e.st==='done'?'계약 완료':e.st==='canceled'?'취소한 계약':'서명 진행'}</h4>
+    <div class="es-info">보낸 때 ${esc(esKst(e.sent).slice(0,16))}${e.st==='sent'?` · 기한 ${esc(esKst(e.expires).slice(0,10))}`:''}${e.st==='done'?`<br>완료 ${esc(esKst(e.done).slice(0,16))} · 메일 ${fmtN(e.mailed||0)}곳`:''}${e.st==='canceled'?`<br>취소 ${esc(esKst(e.canceled).slice(0,16))}`:''}<br>원본 지문 <code title="${esc(e.hash||'')}">${esc((e.hash||'').slice(0,16))}…</code>${e.finalHash?`<br>완료본 지문 <code title="${esc(e.finalHash)}">${esc(e.finalHash.slice(0,16))}…</code>`:''}</div>
+    ${sg}
+    <div class="es-acts">${e.st==='sent'?`<button class="btn small" id="esRef">새로 고침</button>`:''}${e.st==='sent'?`<button class="btn small primary" id="esDone" ${all?'':'disabled'} title="${all?'서명을 넣은 완료본을 만들어 모든 분께 메일로 보냅니다':'모두 서명하면 누를 수 있습니다'}">완료본 만들어 보내기</button>`:''}${e.final?`<button class="btn small primary" id="esDl">완료본 PDF 내려받기</button>`:''}</div>
+    ${esDirty?`<div class="es-warn">계약 상태를 문서에 아직 저장하지 못했습니다. <button class="btn small" id="esReSave">다시 저장</button></div>`:''}
+    <p class="msg" id="esOut"></p>
+    ${log.length?`<details class="es-log"><summary>기록 ${fmtN(log.length)}건 (구글 서버 시각)</summary><table>${log.map(l=>`<tr><td>${esc(l.at.slice(5,16))}</td><td>${esc(l.sid?esName(e, l.sid):'')}</td><td>${esc(l.ev)}</td></tr>`).join('')}</table></details>`:''}
+    <div class="es-acts end">${e.st==='sent'?`<button class="btn small danger" id="esCancel">요청 취소</button>`:''}${e.st!=='sent'?`<button class="btn small" id="esAgain" title="같은 사람과 칸으로 새 계약을 준비합니다(이 계약은 「이전 계약」에 남습니다)">${e.st==='canceled'?'다시 보내기 준비':'이 칸으로 새 계약 준비'}</button>`:''}</div>${esPrevHtml(e)}`;
+  box.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click', async ()=>{ const s=e.signers.find(x=>x.id===b.closest('.es-sg').dataset.s); try { await navigator.clipboard.writeText(esLink(e, s)); toast(`${s.name}님 서명 링크를 복사했습니다(카톡 등으로 보내도 됩니다)`); } catch(x){ prompt('서명 링크', esLink(e, s)); } }));
+  box.querySelectorAll('[data-remind]').forEach(b=>b.addEventListener('click', async ()=>{ const s=e.signers.find(x=>x.id===b.closest('.es-sg').dataset.s); b.disabled=true; try { await esCall('invite', {id:e.id, sid:s.id, link:esLink(e, s)}); toast(`${s.name}님께 요청 메일을 다시 보냈습니다`); } catch(x){ esOut(x.message, true); } b.disabled=false; }));
+  { const b=$('#esRef'); if (b) b.addEventListener('click', ()=>esRefresh(c)); }
+  { const b=$('#esDone'); if (b) b.addEventListener('click', ()=>esComplete(c)); }
+  { const b=$('#esDl'); if (b) b.addEventListener('click', ()=>esDownload(c, e)); }
+  { const b=$('#esReSave'); if (b) b.addEventListener('click', ()=>esCommit(c, e)); }
+  { const b=$('#esCancel'); if (b) b.addEventListener('click', ()=>esCancel(c)); }
+  { const b=$('#esAgain'); if (b) b.addEventListener('click', ()=>esAgain(c)); }
+  esPrevBind(c, e);
+}
+let esPickSid=null;
+function esPick(){ const e=esW; if (esPickSid && e.signers.some(s=>s.id===esPickSid)) return esPickSid; return e.signers[0] ? e.signers[0].id : ''; }
+function esOut(t, err){ const o=$('#esOut'); if (o){ o.textContent=t; o.className='msg'+(err?' err':''); } if (err) toast(t); }
+function esPrevHtml(e){ const p=e.prev||[]; if (!p.length) return '';
+  return `<details class="es-log"><summary>이전 계약 ${fmtN(p.length)}건</summary>${p.map((x,i)=>`<div class="es-prev">${esc(esKst(x.sent).slice(0,10))} · ${x.st==='done'?'완료':x.st==='canceled'?'취소':x.st}${x.final?` <button class="btn small" data-pdl="${i}">완료본</button>`:''}</div>`).join('')}</details>`; }
+function esPrevBind(c, e){ document.querySelectorAll('#esSide [data-pdl]').forEach(b=>b.addEventListener('click', ()=>esDownload(c, e.prev[+b.dataset.pdl]))); }
+// ── 쪽 그리기와 칸 ──
+async function esSrcBytes(c, e){
+  const cur=c.pdf ? b64ToBytes(c.pdf) : null;
+  if (e.st==='draft'){ if (!cur) throw new Error('PDF 가 아직 없습니다'); return cur; }
+  if (cur && e.hash && (await sha256hex(cur))===e.hash) return cur;   // 보낸 뒤 문서 PDF 가 바뀌었으면 보낸 그 계약서를 받아 연다
+  const pe=await ghRead(e.pdf); if (!pe) throw new Error('보낸 계약서 파일이 없습니다'); return decB(await esKey(e), pe);
+}
+async function esDrawPages(c){
+  esCleanup(); const tok=Symbol(); esDrawPages.tok=tok; const box=$('#esPages'); if (!box) return;
+  try { const bytes=await esSrcBytes(c, esW); await ensurePdfjs(); const d=await window.pdfjsLib.getDocument({data:bytes.slice()}).promise; if (esDrawPages.tok!==tok){ d.destroy(); return; } esPdfDoc=d; }
+  catch(x){ if (esDrawPages.tok===tok) box.innerHTML=`<p class="msg err" style="padding:20px">계약서를 열지 못했습니다: ${esc((x&&x.message)||x)}</p>`; return; }
+  const W=Math.min(900, Math.max(300, box.clientWidth-4)); box.innerHTML=''; esW._np=esPdfDoc.numPages;
+  for (let p=1;p<=esPdfDoc.numPages;p++){ const pg=await esPdfDoc.getPage(p); if (esDrawPages.tok!==tok) return; const v=pg.getViewport({scale:1});
+    const el=document.createElement('div'); el.className='espage'; el.dataset.p=p; el.dataset.pw=v.width; el.dataset.ph=v.height; el.style.width=W+'px'; el.style.aspectRatio=`${v.width} / ${v.height}`;
+    el.innerHTML=`<span class="esno">${p} / ${esPdfDoc.numPages}</span><div class="esov"></div>`; box.appendChild(el); }
+  esPaintFields();
+  const draw=async el=>{ const p=+el.dataset.p; const pg=await esPdfDoc.getPage(p); if (esDrawPages.tok!==tok) return; const dpr=Math.min(window.devicePixelRatio||1, 2); const v1=pg.getViewport({scale:1}); const vp=pg.getViewport({scale:el.clientWidth*dpr/v1.width});
+    const cv=document.createElement('canvas'); cv.width=Math.floor(vp.width); cv.height=Math.floor(vp.height); const ctx=cv.getContext('2d'); ctx.fillStyle='#fff'; ctx.fillRect(0,0,cv.width,cv.height);
+    try { await pg.render({canvasContext:ctx, viewport:vp, intent:'print'}).promise; } catch(x){ return; } if (esDrawPages.tok!==tok) return; el.prepend(cv); };
+  esIO=new IntersectionObserver(es=>es.forEach(x=>{ if (!x.isIntersecting) return; esIO.unobserve(x.target); draw(x.target); }), {rootMargin:'800px 0px'});
+  box.querySelectorAll('.espage').forEach(el=>esIO.observe(el));
+}
+function esPaintFields(){
+  const e=esW; if (!e) return; const draft=e.st==='draft'; const vals={}; ((esStat&&esStat.sigs)||[]).forEach(x=>{ vals[x.fid]=x.v; });
+  document.querySelectorAll('#esPages .esov').forEach(ov=>{ ov.innerHTML=''; const p=+ov.parentNode.dataset.p;
+    e.fields.filter(f=>f.p===p).forEach(f=>{ const d=document.createElement('div'); const v=vals[f.id];
+      d.className=`esf ${f.t}${draft?' draft':''}${f.id===esSel?' sel':''}${v?' got':''}`; d.dataset.f=f.id; d.style.setProperty('--sc', esCol(e, f.sid));
+      d.style.left=(f.r[0]*100)+'%'; d.style.top=(f.r[1]*100)+'%'; d.style.width=(f.r[2]*100)+'%'; d.style.height=(f.r[3]*100)+'%';
+      const lab=`${esName(e, f.sid)} · ${f.t==='text'?(f.label||'글 입력'):ES_T[f.t]}${f.t==='text'&&f.req===false?' (선택)':''}`;
+      d.title=lab; d.innerHTML = v ? (f.t==='sign' ? `<img alt="서명" src="${esc(v)}">` : `<span class="tv">${esc(v)}</span>`) : `<span class="lb">${esc(lab)}</span>`;
+      if (draft) d.insertAdjacentHTML('beforeend', '<span class="esh" title="크기 바꾸기"></span>');
+      ov.appendChild(d); });
+  });
+}
+function esAddField(c, el, fx, fy){
+  const e=esW, t=esPlace.t, pw=+el.dataset.pw, ph=+el.dataset.ph; const [wp, hp]=ES_PT[t]; const w=Math.min(0.9, wp/pw), h=Math.min(0.5, hp/ph);
+  const r=[Math.min(Math.max(0, fx-w/2), 1-w), Math.min(Math.max(0, fy-h/2), 1-h), w, h].map(x=>+x.toFixed(5));
+  const n=Math.max(0, ...e.fields.map(f=>+String(f.id).slice(1)||0))+1;
+  const f={id:'f'+n, sid:esPlace.sid, p:+el.dataset.p, r, t, label:'', req:true}; e.fields.push(f);
+  esSel=f.id; esPlace=null; document.body.classList.remove('es-placing'); esMark(); esPaintFields(); esSide(c);
+}
+function esDelField(c){ const e=esW; if (!esSel) return; e.fields=e.fields.filter(f=>f.id!==esSel); esSel=null; esMark(); esPaintFields(); esSide(c); }
+document.addEventListener('pointerdown', ev=>{
+  if (view.mode!=='esign' || !esW || esW.st!=='draft') return; const el=ev.target.closest && ev.target.closest('#esPages .espage'); if (!el) return;
+  const c=cases.find(x=>x.id===view.id); if (!c) return; const pr=el.getBoundingClientRect();
+  const fd=ev.target.closest('.esf');
+  if (fd && !esPlace){ ev.preventDefault(); const f=esW.fields.find(x=>x.id===fd.dataset.f); if (!f) return;
+    if (esSel!==f.id){ esSel=f.id; esPickSid=f.sid; document.querySelectorAll('#esPages .esf.sel').forEach(x=>x.classList.remove('sel')); fd.classList.add('sel'); esSide(c); }
+    esDrag={f, fd, mode: ev.target.classList.contains('esh') ? 'size' : 'move', x0:ev.clientX, y0:ev.clientY, r0:f.r.slice(), pr, moved:false};
+    try { fd.setPointerCapture(ev.pointerId); } catch(x){} return; }
+  if (esPlace){ ev.preventDefault(); esAddField(c, el, (ev.clientX-pr.left)/pr.width, (ev.clientY-pr.top)/pr.height); return; }
+  if (esSel){ esSel=null; esPaintFields(); esSide(c); }
+});
+document.addEventListener('pointermove', ev=>{ if (!esDrag) return; const d=esDrag; const dx=(ev.clientX-d.x0)/d.pr.width, dy=(ev.clientY-d.y0)/d.pr.height; if (Math.abs(ev.clientX-d.x0)+Math.abs(ev.clientY-d.y0)>2) d.moved=true; if (!d.moved) return;
+  const r=d.r0.slice(); if (d.mode==='move'){ r[0]=Math.min(Math.max(0, d.r0[0]+dx), 1-r[2]); r[1]=Math.min(Math.max(0, d.r0[1]+dy), 1-r[3]); } else { r[2]=Math.min(Math.max(0.02, d.r0[2]+dx), 1-r[0]); r[3]=Math.min(Math.max(0.01, d.r0[3]+dy), 1-r[1]); }
+  d.r=r.map(x=>+x.toFixed(5)); d.fd.style.left=(r[0]*100)+'%'; d.fd.style.top=(r[1]*100)+'%'; d.fd.style.width=(r[2]*100)+'%'; d.fd.style.height=(r[3]*100)+'%'; });
+const esDragEnd=()=>{ if (!esDrag) return; const d=esDrag; esDrag=null; if (d.moved && d.r){ d.f.r=d.r; esMark(); } };
+document.addEventListener('pointerup', esDragEnd); document.addEventListener('pointercancel', esDragEnd);
+document.addEventListener('keydown', ev=>{
+  if (view.mode!=='esign' || !esW || esW.st!=='draft') return; const tg=ev.target; if (tg && (/^(INPUT|TEXTAREA|SELECT)$/.test(tg.tagName) || tg.isContentEditable)) return;
+  const c=cases.find(x=>x.id===view.id); if (!c) return;
+  if (ev.key==='Escape'){ if (esPlace){ esPlace=null; document.body.classList.remove('es-placing'); esSide(c); } else if (esSel){ esSel=null; esPaintFields(); esSide(c); } return; }
+  const f=esW.fields.find(x=>x.id===esSel); if (!f) return;
+  if (ev.key==='Delete' || ev.key==='Backspace'){ ev.preventDefault(); esDelField(c); return; }
+  const k={ArrowLeft:[-1,0], ArrowRight:[1,0], ArrowUp:[0,-1], ArrowDown:[0,1]}[ev.key]; if (!k) return; ev.preventDefault();
+  const st=ev.shiftKey ? 0.01 : 0.002; f.r=[Math.min(Math.max(0, f.r[0]+k[0]*st), 1-f.r[2]), Math.min(Math.max(0, f.r[1]+k[1]*st), 1-f.r[3]), f.r[2], f.r[3]].map(x=>+x.toFixed(5)); esMark(); esPaintFields();
+});
+// ── 보내기 ──
+function esCheck(e){ const er=[]; const re=/^[^@\s]+@[^@\s]+\.[^@\s]+$/;
+  if (!esConn()) er.push('전자서명 서버가 연결되지 않았습니다');
+  if (!String(e.title||'').trim()) er.push('계약 이름이 비었습니다');
+  e.signers.forEach((s,i)=>{ const nm=s.name||`서명자 ${i+1}`; if (!String(s.name||'').trim()) er.push(`${i+1}번째 사람의 이름이 비었습니다`); if (!re.test(String(s.email||'').trim())) er.push(`${nm}의 메일 주소가 이상합니다`);
+    if (!e.fields.some(f=>f.sid===s.id && f.t==='sign')) er.push(`${nm}의 서명 칸이 없습니다`); if (s.phoneAuth && !esPhone) er.push('휴대폰 본인확인은 아직 준비 중입니다'); });
+  const em=e.signers.map(s=>String(s.email||'').trim().toLowerCase()).filter(Boolean); if (new Set(em).size!==em.length) er.push('같은 메일 주소가 두 번 있습니다');
+  if (e.notify && !re.test(String(e.notify).trim())) er.push('알림 받을 메일 주소가 이상합니다');
+  return [...new Set(er)]; }
+async function esSend(c){
+  const e=esW; if (esBusy) return; const er=esCheck(e); if (er.length){ esOut(er.join(' · '), true); return; }
+  if (!(await ask(`${fmtN(e.signers.length)}명에게 「${e.title}」 서명 요청 메일을 보냅니다. 보낸 뒤에는 서명할 사람과 칸을 바꿀 수 없습니다(취소하고 다시 보낼 수는 있습니다).`, '보내기'))) return;
+  esBusy=true; const sb=$('#esSend'); if (sb) sb.disabled=true; esOut('보내는 중…');
+  try {
+    e.signers.forEach(s=>{ s.name=String(s.name).trim(); s.email=String(s.email).trim(); s.phone=String(s.phone||'').trim(); }); e.notify=String(e.notify||'').trim();
+    if (!e.k) e.k=b64u(crypto.getRandomValues(new Uint8Array(32))); if (!e.half) e.half=b64u(crypto.getRandomValues(new Uint8Array(32)));
+    const bytes=b64ToBytes(c.pdf); e.hash=await sha256hex(bytes); e.pages=esW._np||c.pages||0; e.pdf=`docs/sign/${e.id}.pdf.enc`;
+    e.by=me?me.name:''; e.byId=me?me.id:''; e.expires=new Date(Date.now()+(+e.days||14)*864e5).toISOString();
+    Prog.start('계약서 올리는 중'); await ghWrite(e.pdf, await encB(await esKey(e), bytes), `esign pdf: ${c.title}`, f=>Prog.set(f*0.6, '계약서 올리는 중'));
+    Prog.set(0.7, '서명 요청 메일 보내는 중'); const links={}; e.signers.forEach(s=>{ links[s.id]=esLink(e, s); });
+    await esCall('create', {env:{id:e.id, title:e.title, from:e.from||'SN아카데미', by:e.by, msg:e.msg, expires:e.expires, half:e.half, docHash:e.hash, pdf:e.pdf, pages:e.pages, notify:e.notify?[e.notify]:[],
+      signers:e.signers.map(s=>({id:s.id, name:s.name, email:s.email, phone:s.phone, auth:s.phoneAuth?['email','phone']:['email']})), fields:e.fields}, links});
+    e.st='sent'; e.sent=new Date().toISOString(); e.sig={}; e.signers.forEach(s=>{ e.sig[s.id]={st:'sent', at:{sent:e.sent}}; });
+    try { localStorage.setItem('redpen.esNotify', e.notify||''); } catch(x){}
+    Prog.set(0.9, '문서에 저장하는 중'); esDirty=true; esSel=null; esPlace=null;
+    const ok=await esCommit(c, e); if (ok) toast('서명 요청을 보냈습니다');
+  } catch(x){ esOut((x&&x.message)||String(x), true); if (sb) sb.disabled=false; }
+  finally { Prog.done(); esBusy=false; }
+}
+function esSyncSig(e, env){ const o={}; (env.signers||[]).forEach(s=>{ o[s.id]={st:s.st, at:s.at||{}}; }); const changed=JSON.stringify(o)!==JSON.stringify(e.sig||{}); e.sig=o; return changed; }
+async function esRefresh(c, quiet){
+  const e=esW; if (!e || !e.id || e.st==='draft') return;
+  try { const st=await esCall('status', {id:e.id}); if (view.mode!=='esign' || view.id!==c.id || esW!==e) return; esStat=st;
+    const changed=esSyncSig(e, st.env); esSide(c); esPaintFields();
+    if (changed && e.st==='sent' && !esBusy){ esDirty=true; await esCommit(c, e, true); esSide(c); esPaintFields(); }
+    if (!quiet) toast('서명 진행을 새로 받았습니다'); }
+  catch(x){ if (!quiet) esOut(x.message, true); else { const o=$('#esOut'); if (o){ o.textContent='서버에서 진행 상황을 받지 못했습니다: '+x.message; o.className='msg err'; } } }
+}
+async function esCancel(c){ const e=esW; if (!(await ask('서명 요청을 취소합니다. 받은 링크로는 더 서명할 수 없게 됩니다.', '요청 취소'))) return;
+  try { await esCall('cancel', {id:e.id, reason:''}); e.st='canceled'; e.canceled=new Date().toISOString(); esDirty=true; await esCommit(c, e); toast('서명 요청을 취소했습니다'); } catch(x){ esOut(x.message, true); } }
+function esAgain(c){ const e=esW; const n=esNew(c);
+  Object.assign(n, {title:e.title, from:e.from, msg:e.msg, days:e.days, notify:e.notify, signers:e.signers.map(s=>({id:s.id, name:s.name, email:s.email, phone:s.phone||'', phoneAuth:!!s.phoneAuth})), fields:JSON.parse(JSON.stringify(e.fields)),
+    prev:[...(e.prev||[]), {id:e.id, st:e.st, sent:e.sent, done:e.done||e.canceled||'', k:e.k, half:e.half, pdf:e.pdf, hash:e.hash, final:e.final||'', finalHash:e.finalHash||'', title:e.title}]});
+  n._doc=c.id; esW=n; esStat=null; esSel=null; esDirty=true; render(); toast('같은 사람과 칸으로 새 계약을 준비했습니다. 고칠 것을 고친 뒤 보내세요'); }
+async function esDownload(c, e){
+  try { Prog.start('완료본 받는 중'); const pe=await ghRead(e.final); if (!pe) throw new Error('완료본 파일이 없습니다'); const raw=await decB(await esKey(e), pe);
+    if (e.finalHash && (await sha256hex(raw))!==e.finalHash) throw new Error('완료본 지문이 맞지 않습니다');
+    const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([raw], {type:'application/pdf'})); a.download=`${(e.title||c.title||'계약').replace(/[\\/:*?"<>|]/g,' ')} (완료본).pdf`; document.body.appendChild(a); a.click(); setTimeout(()=>{ URL.revokeObjectURL(a.href); a.remove(); }, 4000); }
+  catch(x){ toast('완료본을 받지 못했습니다: '+x.message); } finally { Prog.done(); }
+}
+// ── 완료본: 서명 그림과 글을 쪽에 얹고, 끝에 전자서명 확인서 쪽을 붙인다 ──
+async function esTextPng(text, w, h){ const S=4; const cv=document.createElement('canvas'); const ch=Math.max(8, Math.round(h*S)); let fs=Math.round(ch*0.56); const ctx0=cv.getContext('2d');   // 계약서 본문 글씨(10-11pt)와 비슷하게
+  const font=n=>`400 ${n}px ${getComputedStyle(document.body).getPropertyValue('--sans')||'sans-serif'}`; ctx0.font=font(fs); while (ctx0.measureText(text).width>w*S-8 && fs>8){ fs-=2; ctx0.font=font(fs); }
+  cv.width=Math.max(4, Math.min(Math.round(w*S), Math.ceil(ctx0.measureText(text).width)+8)); cv.height=ch; const ctx=cv.getContext('2d'); ctx.font=font(fs); ctx.fillStyle='#111'; ctx.textBaseline='middle'; ctx.fillText(text, 2, ch/2);
+  return ub64(cv.toDataURL('image/png').split(',')[1]); }
+async function esBuildFinal(e, src, st){
+  if (!window.PDFLib) await loadScript('vendor/pdf-lib.min.js'); await ensurePdfjs();
+  const L=window.PDFLib; const doc=await L.PDFDocument.load(src); const pj=await window.pdfjsLib.getDocument({data:src.slice()}).promise;
+  const val={}; (st.sigs||[]).forEach(x=>{ val[x.fid]=x.v; });
+  try {
+    for (const f of e.fields){ const v=val[f.id]; if (!v) continue; const pg=doc.getPage(f.p-1); const vp=(await pj.getPage(f.p)).getViewport({scale:1});
+      const a=vp.convertToPdfPoint(f.r[0]*vp.width, f.r[1]*vp.height), b=vp.convertToPdfPoint((f.r[0]+f.r[2])*vp.width, (f.r[1]+f.r[3])*vp.height);
+      const x=Math.min(a[0],b[0]), y=Math.min(a[1],b[1]), w=Math.abs(b[0]-a[0]), h=Math.abs(b[1]-a[1]);
+      const isSign=f.t==='sign'; const bytes=isSign ? ub64(v.split(',')[1]) : await esTextPng(v, w, h);
+      const im=(isSign && /^data:image\/jpeg/.test(v)) ? await doc.embedJpg(bytes) : await doc.embedPng(bytes);
+      const s=Math.min(w/im.width, h/im.height); const iw=im.width*s, ih=im.height*s;
+      pg.drawImage(im, {x: isSign ? x+(w-iw)/2 : x+1, y: y+(h-ih)/2, width:iw, height:ih}); }
+  } finally { try { pj.destroy(); } catch(x){} }
+  for (const png of esCertPngs(e, st)){ const im=await doc.embedPng(png); const p=doc.addPage([595.28, 841.89]); p.drawImage(im, {x:0, y:0, width:595.28, height:841.89}); }
+  doc.setTitle(`${e.title} (완료본)`); doc.setCreator('SN Docs 전자서명'); doc.setProducer('SN Docs'); doc.setModificationDate(new Date());
+  return new Uint8Array(await doc.save());
+}
+function esCertPngs(e, st){
+  const W=1240, H=1754, M=96; const pages=[]; let cv, ctx, y;
+  const sans=getComputedStyle(document.body).getPropertyValue('--sans')||'sans-serif', serif=getComputedStyle(document.body).getPropertyValue('--serif')||'serif', mono=getComputedStyle(document.body).getPropertyValue('--mono')||'monospace';
+  const page=()=>{ cv=document.createElement('canvas'); cv.width=W; cv.height=H; ctx=cv.getContext('2d'); ctx.fillStyle='#fff'; ctx.fillRect(0,0,W,H); ctx.fillStyle='#1F2430'; ctx.textBaseline='top'; y=M; pages.push(cv);
+    ctx.font=`400 18px ${sans}`; ctx.fillStyle='#8A909B'; ctx.fillText(`SN Docs 전자서명 · 문서 번호 ${e.id} · ${pages.length}쪽`, M, H-M+30); ctx.fillStyle='#1F2430'; };
+  const need=h=>{ if (y+h>H-M) page(); };
+  const wrap=(t, font, maxW)=>{ ctx.font=font; const out=[]; for (const para of String(t).split('\n')){ let line=''; for (const ch of para){ if (ctx.measureText(line+ch).width>maxW && line){ out.push(line); line=ch; } else line+=ch; } out.push(line); } return out; };
+  const text=(t, font, color, lh, x, maxW)=>{ x=x||M; const ls=wrap(t, font, maxW||(W-M-x)); ls.forEach(l=>{ need(lh); ctx.font=font; ctx.fillStyle=color||'#1F2430'; ctx.fillText(l, x, y); y+=lh; }); };
+  const kv=(k, v, vfont)=>{ need(34); const ls=wrap(v, vfont||`400 24px ${sans}`, W-M-M-230); ctx.font=`500 22px ${sans}`; ctx.fillStyle='#5B6270'; ctx.fillText(k, M, y+2); ls.forEach((l,i)=>{ if (i) need(32); ctx.font=vfont||`400 24px ${sans}`; ctx.fillStyle='#1F2430'; ctx.fillText(l, M+230, y); y+=32; }); y+=6; };
+  const rule=()=>{ need(24); ctx.fillStyle='#C3D6CA'; ctx.fillRect(M, y+8, W-2*M, 2); y+=24; };
+  page();
+  text('전자서명 확인서', `600 46px ${serif}`, '#1F2430', 64);
+  text('이 쪽은 모든 서명이 끝난 뒤 SN Docs 가 덧붙였습니다. 시각은 서명 서버(구글) 기준 한국 시각입니다.', `400 21px ${sans}`, '#5B6270', 30); y+=10; rule();
+  const env=st.env||{};
+  kv('계약 이름', e.title); kv('문서 번호', e.id, `400 22px ${mono}`); kv('보낸 곳', `${e.from||''}${e.by?` (${e.by})`:''}`); kv('요청 시각', esKst(env.created||e.sent)); kv('완료 시각', esKst(new Date().toISOString()));
+  kv('원본 지문', `SHA-256 ${e.hash}`, `400 20px ${mono}`); text('원본 지문은 서명 요청 때 계약서 PDF 의 SHA-256 값입니다. 서명자 화면은 이 값이 같은지 확인한 뒤에만 서명을 받았습니다.', `400 19px ${sans}`, '#8A909B', 28); y+=6; rule();
+  text('서명한 사람', `600 30px ${serif}`, '#1F2430', 46);
+  (env.signers||[]).forEach((s,i)=>{ need(170); ctx.fillStyle=ES_COL[i%ES_COL.length]; ctx.fillRect(M, y+4, 6, 30);
+    text(`${s.name}  <${s.email}>`, `600 25px ${sans}`, '#1F2430', 36, M+20);
+    const au=(s.auth||['email']).map(a=>a==='phone'?'휴대폰 본인확인':'이메일 인증번호').join(' + ');
+    text(`본인 확인: ${au} (인증 ${esKst((s.at||{}).verified)})`, `400 22px ${sans}`, '#1F2430', 31, M+20);
+    text(`서명: ${esKst((s.at||{}).signed)} · 요청 메일 ${esKst((s.at||{}).sent)} · 처음 열어 봄 ${esKst((s.at||{}).opened)}`, `400 22px ${sans}`, '#1F2430', 31, M+20);
+    if (s.ua) text(`서명한 기기: ${esUa(s.ua)}`, `400 20px ${sans}`, '#5B6270', 29, M+20);
+    const n=(st.sigs||[]).filter(x=>x.sid===s.id).length; text(`채운 칸 ${n}개`, `400 20px ${sans}`, '#5B6270', 29, M+20); y+=12; });
+  rule(); text('기록', `600 30px ${serif}`, '#1F2430', 46);
+  (st.log||[]).forEach(l=>{ need(30); ctx.font=`400 19px ${mono}`; ctx.fillStyle='#5B6270'; ctx.fillText(l.at, M, y+1); ctx.font=`500 20px ${sans}`; ctx.fillStyle='#1F2430'; ctx.fillText(l.sid?esName(e, l.sid):'보낸 쪽', M+250, y); ctx.fillText(l.ev, M+420, y);
+    const dd=String(l.d||'').replace(/\s+/g,' '); ctx.font=`400 18px ${sans}`; ctx.fillStyle='#8A909B'; let d=dd; while (d && ctx.measureText(d).width>W-M-(M+600)) d=d.slice(0,-2); ctx.fillText(d+(d.length<dd.length?'…':''), M+600, y+2); y+=30; });
+  y+=10; text('완료본 지문(SHA-256)은 이 PDF 에 적을 수 없어(적으면 값이 바뀝니다) 완료 메일 본문과 SN Docs 계약 화면에 적었습니다.', `400 19px ${sans}`, '#8A909B', 28);
+  return pages.map(cv=>ub64(cv.toDataURL('image/png').split(',')[1]));
+}
+async function esComplete(c){
+  const e=esW; if (esBusy) return; if (!(await ask('서명을 넣은 완료본 PDF 를 만들어 서명한 분들과 알림 메일로 보냅니다.', '만들어 보내기'))) return;
+  esBusy=true; const b=$('#esDone'); if (b) b.disabled=true; esOut('완료본을 만드는 중…');
+  try {
+    Prog.start('서명 받아 오는 중'); const st=await esCall('status', {id:e.id}); if (st.env.signers.some(s=>s.st!=='signed')) throw new Error('아직 서명하지 않은 분이 있습니다');
+    Prog.set(0.15, '계약서 받는 중'); const pe=await ghRead(e.pdf); if (!pe) throw new Error('보낸 계약서 파일이 없습니다');
+    const key=await esKey(e); const src=await decB(key, pe); if ((await sha256hex(src))!==e.hash) throw new Error('보낸 계약서와 지문이 다릅니다');
+    Prog.set(0.3, '서명 넣는 중'); const out=await esBuildFinal(e, src, st); const fh=await sha256hex(out);
+    Prog.set(0.55, '완료본 올리는 중'); const fp=`docs/sign/${e.id}.done.pdf.enc`; await ghWrite(fp, await encB(key, out), `esign done: ${c.title}`, f=>Prog.set(0.55+f*0.2, '완료본 올리는 중'));
+    Prog.set(0.8, '완료본 메일 보내는 중'); const r=await esCall('complete', {id:e.id, pdf:b64(out), hash:fh, name:`${e.title} (완료본).pdf`});
+    esStat=st; esSyncSig(e, st.env); e.st='done'; e.done=r.at||new Date().toISOString(); e.final=fp; e.finalHash=fh; e.mailed=r.to; esDirty=true;
+    Prog.set(0.92, '문서에 저장하는 중'); const ok=await esCommit(c, e); if (ok) toast(`완료본을 ${fmtN(r.to)}곳에 메일로 보냈습니다`);
+  } catch(x){ esOut((x&&x.message)||String(x), true); if (b) b.disabled=false; }
+  finally { Prog.done(); esBusy=false; }
+}
+// ── 서명 서버 연결(관리자) ──
+function esServerDialog(){
+  const ov=document.createElement('div'); ov.className='ask';
+  ov.innerHTML=`<form class="box es-srv" role="dialog" aria-modal="true"><h3>서명 서버 연결</h3><p class="msg" style="margin:0 0 10px">구글 앱스 스크립트로 올린 서명 서버의 웹 앱 주소와, 스크립트의 setup 실행 기록에 나온 「관리 열쇠」를 넣습니다. 열쇠는 편집자 열쇠로 싸서 설정 파일에 둡니다.</p>
+    <label class="es-l">웹 앱 주소<input class="es-in" id="esUrl" placeholder="https://script.google.com/macros/s/…/exec" value="${esc((cfg.esign&&cfg.esign.url)||'')}"></label>
+    <label class="es-l">관리 열쇠<input class="es-in" id="esKeyIn" type="password" autocomplete="off" placeholder="${esConn()?'(바꾸지 않으려면 비워 두기)':''}"></label>
+    <div class="msg" id="esSrvMsg"></div>
+    <div class="row"><button class="btn" type="button" data-x>닫기</button><button class="btn" type="button" data-t>연결 확인</button><button class="btn primary" type="submit">저장</button></div></form>`;
+  document.body.appendChild(ov); const m=ov.querySelector('#esSrvMsg'); const say=(t, err)=>{ m.textContent=t; m.className='msg'+(err?' err':''); };
+  const vals=async ()=>{ const url=ov.querySelector('#esUrl').value.trim(); let key=ov.querySelector('#esKeyIn').value.trim(); if (!key && esConn()) key=await esAdm();
+    if (!/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(url) && !(location.hostname==='127.0.0.1' && /^http:\/\/127\.0\.0\.1:\d+\/exec$/.test(url))) throw new Error('웹 앱 주소 꼴이 아닙니다(…/exec 로 끝나야 합니다)'); if (!key) throw new Error('관리 열쇠를 넣어 주세요'); return {url, key}; };
+  const test=async ()=>{ const v=await vals(); say('확인하는 중…'); const r=await esCall('ping', {}, v.url, v.key); say(`연결됐습니다 · 오늘 남은 메일 ${fmtN(r.quota)}통 · 휴대폰 본인확인 ${r.phoneReady?'준비됨':'준비 안 됨'}`); esPhone=!!r.phoneReady; return v; };
+  ov.querySelector('[data-x]').addEventListener('click', ()=>ov.remove());
+  ov.querySelector('[data-t]').addEventListener('click', ()=>test().catch(x=>say(x.message, true)));
+  ov.querySelector('form').addEventListener('submit', async ev=>{ ev.preventDefault(); try { const v=await test(); if (!Ke) throw new Error('편집자 열쇠가 없습니다. 다시 로그인해 주세요');
+    const c2=await readConfigFresh(); c2.esign={url:v.url, k:b64(await encB(Ke, te.encode(v.key)))}; await ghWrite('config.json', te.encode(JSON.stringify(c2)), 'esign server'); cfg=c2; ov.remove(); toast('서명 서버를 연결했습니다'); if (view.mode==='esign') render(); }
+    catch(x){ say(x.message, true); } });
+  ov.querySelector('#esUrl').focus();
+}
+
 // ══════════════ 깃헙 저장 + 암호화 ══════════════
 // 파일 배치: config.json(열쇠 봉투) · docs/index.json(목록 메타) · docs/{id}.json(메타+암호문) · docs/{id}.pdf.enc(PDF 암호문)
 const GH = {owner:'Sunnyhill-K', repo:'sndocs', branch:'main'};   // 2026-09-20 저장소 이름 redpen → sndocs (주소만 바뀜)
@@ -4822,7 +5256,7 @@ async function loadDoc(c){
   if (c._legacyVis && token) setTimeout(()=>toast('이 문서의 「볼 수 있는 사람」은 아직 화면 제한만 걸려 있습니다. 한 번 저장하면 지정된 사람만 열 수 있게 봉인됩니다'), 300);
   c.loaded=true; return c;
 }
-function meta(c){ return {id:c.id, title:c.title, date:c.date, ts:c.ts||'', type:c.type||'text', client:c.client||'', n:caseCount(c), lock:!!c.lock, vis:(Array.isArray(c.vis)?c.vis:null), owner:c.owner||'', ver:(c.versions||[]).length+1}; }
+function meta(c){ return {id:c.id, title:c.title, date:c.date, ts:c.ts||'', type:c.type||'text', client:c.client||'', n:caseCount(c), lock:!!c.lock, vis:(Array.isArray(c.vis)?c.vis:null), owner:c.owner||'', ver:(c.versions||[]).length+1, es:esMeta(c)}; }
 function canSee(c){ if (!me) return true; if (me.role==='admin' || c.owner===me.id) return true; return !Array.isArray(c.vis) || c.vis.includes(me.id); }
 function stampNow(c){ const d=new Date(); const z=n=>String(n).padStart(2,'0'); c.ts=`${d.getFullYear()}-${z(d.getMonth()+1)}-${z(d.getDate())}T${z(d.getHours())}:${z(d.getMinutes())}:${z(d.getSeconds())}`; c.date=c.ts.slice(0,10); }
 function fmtWhen(c){ const t=c.ts||c.date||''; if (!t) return ''; const y=t.slice(2,4), mo=t.slice(5,7), d=t.slice(8,10); const hm=t.length>=16 ? ' '+t.slice(11,16) : ''; return `'${y}/${mo}/${d}${hm}`; }
@@ -4842,7 +5276,7 @@ async function saveDoc(c, btn){
     if (merged) toast(`다른 사람이 저장한 내용 ${fmtN(merged)}건을 합쳤습니다`);
     const cleanMarks=(c.marks||[]).map(m=>{ const o=Object.assign({}, m); delete o._editing; delete o._fresh; return o; });
     if (isPdf(c) && c.pdfDirty) c.pdfRev=Date.now().toString(36)+Math.random().toString(36).slice(2,6);   // PDF 를 새로 올린다는 표시 — 다른 창이 이걸 보고 새 PDF 를 받는다(mergeDocFields)
-    const payload = Object.assign({}, c._xpl||{}, isPdf(c) ? {marks:cleanMarks, note:c.note||'', pages:c.pages||0, pnames:(c.pnames||[]), fromImg:!!c.fromImg, inks:cleanInks(c), crop:(hasCrop(c)?cropOf(c):null), noteSegs:c.noteSegs||[], noteMt:c.noteMt||0, ocr:c.ocr||null, ocrAt:c.ocrAt||'', srcName:c.srcName||'', versions:c.versions||[], carried:c.carried||[], pdfRev:c.pdfRev||''} : {src:c.src||'', html:c.html||'', htmlSrc:c.htmlSrc||'', marks:cleanMarks, note:c.note||'', noteSegs:c.noteSegs||[], noteMt:c.noteMt||0, versions:c.versions||[], carried:c.carried||[]});   // 모르는 칸(_xpl)을 먼저 깔고 아는 칸으로 덮는다
+    const payload = Object.assign({}, c._xpl||{}, isPdf(c) ? {marks:cleanMarks, note:c.note||'', pages:c.pages||0, pnames:(c.pnames||[]), fromImg:!!c.fromImg, inks:cleanInks(c), crop:(hasCrop(c)?cropOf(c):null), noteSegs:c.noteSegs||[], noteMt:c.noteMt||0, ocr:c.ocr||null, ocrAt:c.ocrAt||'', srcName:c.srcName||'', versions:c.versions||[], carried:c.carried||[], pdfRev:c.pdfRev||'', esign:c.esign||null} : {src:c.src||'', html:c.html||'', htmlSrc:c.htmlSrc||'', marks:cleanMarks, note:c.note||'', noteSegs:c.noteSegs||[], noteMt:c.noteMt||0, versions:c.versions||[], carried:c.carried||[]});   // 모르는 칸(_xpl)을 먼저 깔고 아는 칸으로 덮는다
     // 문서 열쇠 정하기
     //  · 지정 없음·잠금 없음 = 사이트키 K
     //  · 지정 없음·잠금 = 문서키 Kd 를 문서 비밀번호와 편집자키 Ke 로 각각 감쌈(편집자는 비밀번호 없이 연다)
@@ -4904,10 +5338,10 @@ async function saveDoc(c, btn){
     c._bf=baseDocF(Object.assign({}, payload, {title:m.title, client:m.client, type:m.type}));   // 문서 단위 칸의 기준도 방금 저장한 것으로
     const docNew=c._docNew; c._docNew=null; c._pdfNew=false;   // 합치면서 남의 쪽·버전·본문을 받았으면 아래에서 통째로 다시 그린다
     const idx=cases.findIndex(x=>x.id===c.id); if (idx>=0){ if (cases[idx]!==c) Object.assign(cases[idx], c); } else cases.push(c);
-    { const tgt=(idx>=0?cases[idx]:c); tgt.ver=m.ver; tgt.n=m.n; c.ver=m.ver; } renderList();   // 왼쪽 목록의 버전·개수 칩도 바로 갱신(목록 객체가 따로일 때도)
+    { const tgt=(idx>=0?cases[idx]:c); tgt.ver=m.ver; tgt.n=m.n; tgt.es=m.es; c.ver=m.ver; c.es=m.es; } renderList();   // 왼쪽 목록의 버전·개수 칩도 바로 갱신(목록 객체가 따로일 때도)
     c._base=new Set(c.marks.map(m=>m.mid)); c._baseTs=c.ts||'';
     const wasDraft=!!view.draft; const y=window.scrollY;
-    view.draft=null; view.id=c.id; view.dirty=false; location.hash='case='+c.id; toast('저장했습니다');
+    view.draft=null; view.id=c.id; view.dirty=false; location.hash='case='+c.id; if (view.mode==='esign') return true; toast('저장했습니다');
     // 저장 뒤 화면을 맨 위로 보내지 않는다: 기존 PDF 문서는 머리만 갱신, 그 외는 다시 그린 뒤 같은 자리로
     if (!wasDraft && isPdf(c) && !docNew){ if (merged) drawAllMarks(c); refreshPdfHead(c); restoreSpot(y, true); }
     else { pendingSpot={y, focus:true}; render(); if (!isPdf(c)){ pendingSpot=null; restoreSpot(y, true); } }
@@ -5191,7 +5625,7 @@ function showNewBuild(b){
     [{v:'later', l:'나중에', f:el=>{ newBuildHid=b; el.classList.remove('show'); }},   // 나중에 = 이 판은 다시 안 알림(더 새 판이 오면 또 알림)
      {v:'go', l:'새로고침', primary:true, f:()=>reloadFresh()}]);
 }
-function unsavedWork(){ if (view.dirty || view.draft || view.mode==='edit' || verStSave || verStBusy) return true; const c=cases.find(x=>x.id===view.id); return !!(c && (c.marks||[]).some(m=>m._editing)); }
+function unsavedWork(){ if (view.dirty || view.draft || view.mode==='edit' || verStSave || verStBusy || (view.mode==='esign' && esDirty)) return true; const c=cases.find(x=>x.id===view.id); return !!(c && (c.marks||[]).some(m=>m._editing)); }
 function reloadFresh(force){   // force = 열쇠가 바뀌어 어차피 저장 못 하는 때(브라우저의 「떠나시겠습니까」는 그대로 뜬다)
   if (!force && unsavedWork()){ toast('저장하지 않은 고침이 있습니다. 먼저 저장한 뒤 새로고침해 주세요'); return; }
   const q=new URLSearchParams(location.search); q.set('v', Date.now().toString(36));
@@ -5518,7 +5952,7 @@ window.addEventListener('resize', ()=>{ layoutNotes(); fixBodyWidth(); clearTime
 // 어느 길로 사라졌는지 확정하지 못했다. 저장 시점이 사람 손에만 달려 있어야 무엇이 올라갔는지 분명하다.
 // 다시 만들 생각이면 mergeRemote 의 「원격에 없고 기준에 있으면 버린다」부터 손볼 것 —
 // 자동저장은 그 기준(_base)을 사람 몰래 갱신해서 위험을 키웠다.
-window.addEventListener('beforeunload', e=>{ if (view.dirty || verStSave || verStBusy){ e.preventDefault(); e.returnValue=''; } });
+window.addEventListener('beforeunload', e=>{ if (view.dirty || verStSave || verStBusy || (view.mode==='esign' && esDirty) || esBusy){ e.preventDefault(); e.returnValue=''; } });
 document.fonts && document.fonts.ready.then(()=>layoutNotes());
 
 $('#btnLock').addEventListener('click', lockNow);

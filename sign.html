@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>전자서명 · SN Docs</title>
+<link rel="icon" href="favicon-32.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600&family=IBM+Plex+Sans+KR:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root{
+  --paper:#FAFAF7; --paper-2:#F1F2ED; --paper-3:#E6E8E1;
+  --ink:#1F2430; --ink-2:#5B6270; --ink-3:#8A909B;
+  --rule:#C3D6CA; --rule-strong:#5E8F72;
+  --del:#C4342D; --del-bg:#FBE9E7;
+  --ins:#2D5BB9; --ins-bg:#E7EEFB; --ins-line:#9DB6EA;
+  --memo:#2E7D4F; --memo-bg:#E4F1E8;
+  --btn:#1F2430; --btn-ink:#FAFAF7;
+  --serif:"Noto Serif KR",AppleMyungjo,"Nanum Myeongjo",Batang,serif;
+  --sans:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --mono:"IBM Plex Mono",Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.55}
+[hidden]{display:none!important}
+.top{display:flex;align-items:center;gap:10px;padding:10px 16px;border-bottom:1px solid var(--rule);background:var(--paper);position:sticky;top:0;z-index:5}
+.top .mark{width:24px;height:24px;flex:none}
+.top h1{font-family:var(--serif);font-size:17px;font-weight:600;margin:0;white-space:nowrap}
+.top .prog{margin-left:auto;font-size:13px;color:var(--ink-2);white-space:nowrap}
+.top .prog b{font-family:var(--mono);color:var(--ink)}
+.wrap{max-width:900px;margin:0 auto;padding:18px 14px 140px}
+.card{background:#fff;border:1px solid var(--paper-3);border-radius:8px;padding:20px 18px;box-shadow:0 1px 2px rgba(0,0,0,.04);max-width:520px;margin:6vh auto 0}
+.card h2{font-family:var(--serif);font-size:21px;font-weight:600;margin:0 0 10px;line-height:1.4}
+.card .who{color:var(--ink-2);font-size:14px;margin:0 0 14px}
+.card .msgbox{white-space:pre-wrap;border-left:3px solid var(--rule);padding:2px 0 2px 10px;color:var(--ink-2);margin:0 0 14px;font-size:14px}
+.card p{margin:0 0 12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;font:inherit;font-size:15px;padding:10px 16px;min-height:44px;border:1px solid var(--ink);border-radius:5px;background:transparent;color:var(--ink);cursor:pointer}
+.btn.primary{background:var(--btn);color:var(--btn-ink);border-color:var(--btn)}
+.btn.wide{width:100%}
+.btn.link{border:0;min-height:0;padding:4px 2px;color:var(--ink-2);text-decoration:underline;font-size:13.5px}
+.btn.danger{color:var(--del);border-color:var(--del)}
+.btn:disabled{opacity:.45;cursor:default}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.codein{font-family:var(--mono);font-size:24px;letter-spacing:8px;text-align:center;width:100%;padding:10px;border:1px solid var(--ink-3);border-radius:5px;background:#fff;color:var(--ink)}
+.msg{font-size:13.5px;color:var(--ink-2);min-height:1.2em;margin:8px 0 0}
+.msg.err{color:var(--del)}
+.msg.ok{color:var(--memo)}
+.note{font-size:12.5px;color:var(--ink-3);margin-top:16px;line-height:1.6}
+.info{background:var(--paper-2);border-radius:6px;padding:10px 12px;font-size:13.5px;color:var(--ink-2);margin:0 0 14px}
+.info b{color:var(--ink)}
+.doc-head{margin:0 0 12px}
+.doc-head h2{font-family:var(--serif);font-size:20px;font-weight:600;margin:0 0 4px}
+.doc-head .sub{color:var(--ink-2);font-size:13.5px}
+.pages{display:flex;flex-direction:column;gap:14px;align-items:center}
+.page{position:relative;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.12);width:100%}
+.page canvas{display:block;width:100%;height:auto}
+.page .pno{position:absolute;left:6px;top:4px;font-size:11px;color:var(--ink-3);font-family:var(--mono)}
+.fld{position:absolute;border:2px dashed var(--ins);background:rgba(231,238,251,.55);border-radius:3px;display:flex;align-items:center;justify-content:center;cursor:pointer;overflow:hidden;padding:0}
+.fld .lb{font-size:12px;color:var(--ins);font-weight:600;white-space:nowrap;pointer-events:none;text-align:center;line-height:1.2;padding:0 2px}
+.fld.filled{border-style:solid;border-color:var(--memo);background:rgba(228,241,232,.25)}
+.fld.filled .lb{display:none}
+.fld img{max-width:100%;max-height:100%;object-fit:contain;pointer-events:none}
+.fld .tv{font-size:var(--fs,12px);color:#111;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 3px;pointer-events:none;width:100%;text-align:left}
+.fld.other{border:1px dashed var(--ink-3);background:rgba(240,240,240,.45);cursor:default}
+.fld.other .lb{color:var(--ink-3);font-weight:400}
+.fld.date{cursor:default}
+.fld.flash{animation:fl 1.2s ease 2}
+@keyframes fl{50%{box-shadow:0 0 0 6px rgba(45,91,185,.35)}}
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--paper);border-top:1px solid var(--rule);padding:10px 14px calc(10px + env(safe-area-inset-bottom));z-index:6}
+.bar .in{max-width:900px;margin:0 auto;display:flex;flex-direction:column;gap:8px}
+.bar label{display:flex;gap:8px;align-items:flex-start;font-size:14px;line-height:1.45;cursor:pointer}
+.bar input[type=checkbox]{width:20px;height:20px;flex:none;margin:1px 0 0}
+.bar .acts{display:flex;gap:8px;align-items:center}
+.bar .acts .btn.primary{flex:1}
+.hash{font-family:var(--mono);font-size:11.5px;color:var(--ink-3);word-break:break-all;margin-top:16px;text-align:center}
+.modal{position:fixed;inset:0;background:rgba(20,22,28,.55);display:flex;align-items:flex-end;justify-content:center;z-index:20}
+@media (min-width:640px){.modal{align-items:center}}
+.modal .box{background:var(--paper);width:min(560px,100%);border-radius:10px 10px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom));max-height:92vh;overflow:auto}
+@media (min-width:640px){.modal .box{border-radius:10px}}
+.modal h3{font-family:var(--serif);font-size:18px;font-weight:600;margin:0 0 10px}
+.pad{width:100%;height:200px;background:#fff;border:1px solid var(--ink-3);border-radius:6px;touch-action:none;display:block;cursor:crosshair}
+.padhint{font-size:12.5px;color:var(--ink-3);margin:6px 0 10px}
+.tin{width:100%;font:inherit;font-size:16px;padding:10px;border:1px solid var(--ink-3);border-radius:5px;background:#fff;color:var(--ink)}
+textarea.tin{min-height:90px;resize:vertical}
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 8px}
+.seg .btn{min-height:36px;padding:6px 10px;font-size:13.5px}
+.done{font-size:44px;text-align:center;margin:0 0 6px}
+.foot{text-align:center;color:var(--ink-3);font-size:11.5px;margin:30px 0 0}
+</style>
+</head>
+<body>
+<div class="top"><svg class="mark" viewBox="0 0 26 26" fill="none" aria-hidden="true"><path d="M6.5 3.5h9l5 5v14a1 1 0 0 1-1 1h-13a1 1 0 0 1-1-1v-18a1 1 0 0 1 1-1z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M15.5 3.5v5h5" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9 13h8M9 17h8" stroke="#8A909B" stroke-width="1.5" stroke-linecap="round"/><path d="M8 20.5c1.5-1.4 3-1.4 4.5 0s3 1.4 4.5 0" stroke="#C4342D" stroke-width="1.8" stroke-linecap="round"/></svg><h1>SN Docs 전자서명</h1><span class="prog" id="prog" hidden></span></div>
+<div class="wrap" id="app"><div class="card"><p>서명 요청을 여는 중…</p></div></div>
+<div class="bar" id="bar" hidden><div class="in">
+  <label><input type="checkbox" id="agree"><span>계약서 내용을 모두 읽고 확인했으며, 이 전자서명이 손으로 한 서명과 같은 효력을 가진다는 데 동의합니다.</span></label>
+  <div class="acts"><button class="btn link" id="declineBtn" type="button">서명 거절</button><button class="btn" id="nextBtn" type="button">다음 칸 ↓</button><button class="btn primary" id="submitBtn" type="button" disabled>서명 마치기</button></div>
+  <div class="msg" id="barMsg"></div>
+</div></div>
+<script src="vendor/pdf.min.js"></script>
+<script>
+(function(){
+'use strict';
+// ══════════════ 설정 ══════════════
+// 계약서 PDF 는 공개 저장소에 암호문으로 있다. 여는 열쇠 = HKDF(링크 속 반쪽 + 이메일 인증 뒤 중계가 주는 반쪽)
+const GH={owner:'Sunnyhill-K', repo:'sndocs', branch:'main'};
+const RAW=p=>`https://raw.githubusercontent.com/${GH.owner}/${GH.repo}/${GH.branch}/${p}?v=${Date.now()}`;
+const te=new TextEncoder();
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const b64u={ dec:s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')+'==='.slice((s.length+3)%4)), c=>c.charCodeAt(0)) };
+const hex=buf=>[...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,'0')).join('');
+const kst=iso=>{ if (!iso) return ''; const d=new Date(Date.parse(iso)+9*3600e3); const z=n=>String(n).padStart(2,'0'); return `${d.getUTCFullYear()}.${z(d.getUTCMonth()+1)}.${z(d.getUTCDate())} ${z(d.getUTCHours())}:${z(d.getUTCMinutes())}`; };
+const todayKst=()=>{ const d=new Date(Date.now()+9*3600e3); return `${d.getUTCFullYear()}. ${d.getUTCMonth()+1}. ${d.getUTCDate()}.`; };
+const ERR={
+  no_env:'서명 요청을 찾지 못했습니다. 받은 링크를 끝까지 그대로 여셨는지 확인해 주세요.', no_signer:'서명 요청을 찾지 못했습니다. 받은 링크를 끝까지 그대로 여셨는지 확인해 주세요.',
+  closed:'이 요청은 더 서명할 수 없습니다.', already_signed:'이미 서명하셨습니다.', already_declined:'이미 서명을 거절하셨습니다.',
+  too_many_codes:'오늘 받을 수 있는 인증번호를 다 썼습니다. 내일 다시 하시거나 보낸 분께 알려 주세요.',
+  code_expired:'인증번호 시간이 지났습니다. 새 번호를 받아 주세요.', too_many_tries:'여러 번 틀려 이 번호는 쓸 수 없습니다. 새 번호를 받아 주세요.',
+  no_code:'먼저 인증번호를 받아 주세요.', need_verify:'인증 시간이 지났습니다. 다시 인증해 주세요.', verify_expired:'인증 시간이 지났습니다. 다시 인증해 주세요.',
+  hash_mismatch:'계약서 내용이 요청 때와 다릅니다. 서명하지 마시고 보낸 분께 알려 주세요.', bad_sign:'서명 그림을 읽지 못했습니다. 다시 그려 주세요.', sign_too_big:'서명 그림이 너무 큽니다. 다시 그려 주세요.',
+  no_agree:'동의 칸에 표시해 주세요.', busy:'잠시 뒤 다시 눌러 주세요.', phone_not_ready:'휴대폰 본인확인은 아직 준비 중입니다. 보낸 분께 알려 주세요.'
+};
+const errText=e=>{ const k=String(e||''); if (ERR[k]) return ERR[k]; if (/^missing_field/.test(k)) return '빈 칸이 있습니다: '+k.split(': ')[1]; return '처리하지 못했습니다 ('+k+')'; };
+
+// ══════════════ 링크 읽기 ══════════════
+const H=new URLSearchParams(location.hash.slice(1));
+const L={id:H.get('e')||'', sid:H.get('s')||'', k:H.get('k')||''};
+let relay='', info=null, auth=null, pdfBytes=null, pdfDoc=null, vals={}, pend=null;
+const ua=navigator.userAgent;
+
+async function call(a, o){
+  let r; try { r=await fetch(relay, {method:'POST', body:JSON.stringify(Object.assign({a, id:L.id, sid:L.sid, ua}, o||{})), redirect:'follow'}); }
+  catch(e){ return {ok:false, err:'network', msg:'서버에 닿지 못했습니다. 인터넷 연결을 확인하고 다시 눌러 주세요.'}; }
+  try { return await r.json(); } catch(e){ return {ok:false, err:'network', msg:'서버 답을 읽지 못했습니다 ('+r.status+')'}; }
+}
+const show=html=>{ $('#app').innerHTML=html; $('#bar').hidden=true; $('#prog').hidden=true; window.scrollTo(0,0); };
+const fail=t=>show(`<div class="card"><h2>열 수 없습니다</h2><p>${esc(t)}</p><p class="note">문제가 계속되면 서명을 요청한 분께 이 화면을 알려 주세요.</p></div>`);
+
+async function boot(){
+  if (!/^[A-Za-z0-9_-]{6,40}$/.test(L.id) || !L.sid || L.k.length<40) return fail('링크가 온전하지 않습니다. 메일의 「계약서 보고 서명하기」 단추를 다시 눌러 주세요.');
+  history.replaceState(null, '', location.pathname+location.search+location.hash);   // 주소는 그대로(새로고침해도 다시 열리게)
+  try { const r=await fetch(RAW('config.json'), {cache:'no-store'}); const c=await r.json(); relay=(c.esign&&c.esign.url)||''; } catch(e){}
+  if (!relay) return fail('서명 서버 주소를 읽지 못했습니다. 잠시 뒤 다시 열어 주세요.');
+  const o=await call('open'); if (!o.ok) return fail(o.msg||errText(o.err));
+  info=o; renderIntro();
+}
+function closedHtml(){
+  const st=info.st, me=info.me;
+  if (st==='done') return ['계약이 끝났습니다', '모든 분이 서명해 완료본을 메일로 보내 드렸습니다. 메일함을 확인해 주세요.'];
+  if (st==='canceled') return ['요청이 취소되었습니다', '보낸 분이 이 서명 요청을 취소했습니다.'];
+  if (st==='expired') return ['서명 기한이 지났습니다', `기한(${kst(info.expires).slice(0,10)})이 지나 서명할 수 없습니다. 보낸 분께 다시 요청해 주세요.`];
+  if (me==='signed') return ['이미 서명하셨습니다', '모든 분이 서명하면 완료본을 메일로 보내 드립니다.'];
+  if (me==='declined') return ['서명을 거절하셨습니다', '보낸 분께 알림이 갔습니다.'];
+  return null;
+}
+function renderIntro(){
+  const cl=closedHtml(); if (cl) return show(`<div class="card"><h2>${esc(cl[0])}</h2><p>${esc(cl[1])}</p><div class="info">「${esc(info.title)}」 · ${esc(info.from)}</div></div>`);
+  show(`<div class="card">
+    <h2>「${esc(info.title)}」</h2>
+    <p class="who">${esc(info.from)}${info.by?` (${esc(info.by)})`:''}에서 <b>${esc(info.name)}</b>님께 서명을 요청했습니다.</p>
+    ${info.msg?`<div class="msgbox">${esc(info.msg)}</div>`:''}
+    <div class="info">본인 확인을 위해 <b>${esc(info.email)}</b> 로 인증번호를 보냅니다.<br>서명 기한: ${esc(kst(info.expires).slice(0,10))}</div>
+    <div id="step1"><button class="btn primary wide" id="sendCode">인증번호 받기</button></div>
+    <div id="step2" hidden>
+      <p style="margin:0 0 8px">메일로 받은 6자리 번호를 넣어 주세요.</p>
+      <input class="codein" id="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="······">
+      <div class="row" style="margin-top:10px"><button class="btn primary" id="verify" style="flex:1">확인</button><button class="btn" id="resend">다시 받기</button></div>
+    </div>
+    <div class="msg" id="m1"></div>
+    <p class="note">메일이 안 보이면 스팸함도 봐 주세요. 이 화면을 닫아도 같은 링크로 다시 들어오면 이어서 할 수 있습니다.</p>
+  </div>`);
+  const m1=$('#m1');
+  const send=async btn=>{ btn.disabled=true; m1.className='msg'; m1.textContent='보내는 중…';
+    const r=await call('code'); btn.disabled=false;
+    if (r.ok){ $('#step1').hidden=true; $('#step2').hidden=false; m1.className='msg ok'; m1.textContent=`${r.email} 로 보냈습니다. ${r.min}분 안에 넣어 주세요.`; $('#code').focus(); return; }
+    if (r.err==='wait'){ $('#step1').hidden=true; $('#step2').hidden=false; m1.className='msg'; m1.textContent=`방금 보냈습니다. ${r.wait}초 뒤에 다시 받을 수 있습니다.`; return; }
+    m1.className='msg err'; m1.textContent=r.msg||errText(r.err); };
+  $('#sendCode').addEventListener('click', e=>send(e.currentTarget));
+  $('#resend').addEventListener('click', e=>send(e.currentTarget));
+  const ci=$('#code'); ci.addEventListener('input', ()=>{ ci.value=ci.value.replace(/\D/g,'').slice(0,6); if (ci.value.length===6) $('#verify').click(); });
+  ci.addEventListener('keydown', e=>{ if (e.key==='Enter') $('#verify').click(); });
+  $('#verify').addEventListener('click', async e=>{ const b=e.currentTarget; if (ci.value.length!==6){ m1.className='msg err'; m1.textContent='6자리를 넣어 주세요.'; return; }
+    b.disabled=true; m1.className='msg'; m1.textContent='확인하는 중…';
+    const r=await call('verify', {code:ci.value}); b.disabled=false;
+    if (!r.ok){ m1.className='msg err'; m1.textContent= r.err==='wrong_code' ? `인증번호가 맞지 않습니다. (남은 횟수 ${r.left})` : (r.msg||errText(r.err)); ci.select(); return; }
+    auth=r; m1.className='msg ok'; m1.textContent='확인했습니다. 계약서를 여는 중…';
+    try { await openDoc(); } catch(x){ m1.className='msg err'; m1.textContent=(x&&x.message)||String(x); }
+  });
+}
+
+// ══════════════ 계약서 열기 ══════════════
+async function envKey(){
+  const a=b64u.dec(L.k), b=b64u.dec(auth.half); if (a.length!==32 || b.length!==32) throw new Error('링크의 열쇠가 온전하지 않습니다');
+  const ikm=new Uint8Array(64); ikm.set(a); ikm.set(b, 32);
+  const km=await crypto.subtle.importKey('raw', ikm, 'HKDF', false, ['deriveKey']);
+  return crypto.subtle.deriveKey({name:'HKDF', hash:'SHA-256', salt:te.encode(L.id), info:te.encode('sndocs-esign-v1')}, km, {name:'AES-GCM', length:256}, false, ['decrypt']);
+}
+async function openDoc(){
+  if (!pdfBytes){
+    let enc=null;
+    for (let i=0;i<6 && !enc;i++){ const r=await fetch(RAW(auth.pdf), {cache:'no-store'}); if (r.ok) enc=new Uint8Array(await r.arrayBuffer()); else if (r.status===404) await new Promise(s=>setTimeout(s, 2500)); else throw new Error('계약서를 받지 못했습니다 ('+r.status+')'); }
+    if (!enc) throw new Error('계약서 파일이 아직 올라오지 않았습니다. 1분쯤 뒤 다시 열어 주세요.');
+    let raw; try { raw=new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM', iv:enc.slice(0,12)}, await envKey(), enc.slice(12))); } catch(e){ throw new Error('계약서를 풀지 못했습니다. 받은 링크를 끝까지 그대로 여셨는지 확인해 주세요.'); }
+    const h=hex(await crypto.subtle.digest('SHA-256', raw));
+    if (h!==auth.docHash) throw new Error(ERR.hash_mismatch);
+    pdfBytes=raw;
+  }
+  window.pdfjsLib.GlobalWorkerOptions.workerSrc='vendor/pdf.worker.min.js';
+  pdfDoc=await window.pdfjsLib.getDocument({data:pdfBytes.slice()}).promise;
+  renderDoc();
+}
+const mine=()=>auth.fields.filter(f=>f.sid===auth.sid);
+const needs=()=>mine().filter(f=>f.t!=='date' && f.req);
+const filled=f=>f.t==='date' || (vals[f.id]!=null && vals[f.id]!=='');
+async function renderDoc(){
+  const others={}; auth.signers.forEach(s=>others[s.id]=s.name);
+  $('#app').innerHTML=`<div class="doc-head"><h2>${esc(info.title)}</h2><div class="sub">${esc(info.from)} · ${esc(info.name)}님 서명 칸은 <b style="color:var(--ins)">파란 점선</b>입니다. 눌러서 채워 주세요.</div></div>
+    <div class="pages" id="pages"></div>
+    <div class="hash">계약서 지문(SHA-256) ${esc(auth.docHash)}<br>요청 때 지문과 같음을 확인했습니다 ✓</div>
+    <div class="foot">SN Docs 전자서명 · 문서 번호 ${esc(L.id)}</div>`;
+  $('#bar').hidden=false; $('#prog').hidden=false;
+  const box=$('#pages'); const W=Math.min(box.clientWidth||600, 900); const dpr=Math.min(window.devicePixelRatio||1, 2.5);
+  // 폰 폭에선 두 손가락으로 키워 읽으므로 더 크게 그린다(1,600px, 쪽이 많으면 1,200px로 메모리를 아낌)
+  const pxW = W<700 ? Math.max(W*dpr, pdfDoc.numPages>6 ? 1200 : 1600) : W*dpr;
+  if (W<700) $('#app .sub').insertAdjacentHTML('beforeend', '<br>글씨가 작으면 두 손가락으로 벌려 키워 보세요.');
+  for (let p=1;p<=pdfDoc.numPages;p++){
+    const page=await pdfDoc.getPage(p); const v1=page.getViewport({scale:1}); const vp=page.getViewport({scale:pxW/v1.width});
+    const el=document.createElement('div'); el.className='page'; el.style.maxWidth=W+'px'; el.dataset.p=p;
+    const cv=document.createElement('canvas'); cv.width=Math.floor(vp.width); cv.height=Math.floor(vp.height); el.appendChild(cv);
+    el.insertAdjacentHTML('beforeend', `<span class="pno">${p} / ${pdfDoc.numPages}</span>`); box.appendChild(el);
+    const ctx=cv.getContext('2d'); ctx.fillStyle='#fff'; ctx.fillRect(0,0,cv.width,cv.height);
+    await page.render({canvasContext:ctx, viewport:vp}).promise;
+    auth.fields.filter(f=>f.p===p).forEach(f=>{
+      const d=document.createElement('button'); d.type='button'; d.dataset.f=f.id; const isMine=f.sid===auth.sid;
+      d.className='fld'+(isMine?'':' other')+(f.t==='date'?' date':'');
+      d.style.left=(f.r[0]*100)+'%'; d.style.top=(f.r[1]*100)+'%'; d.style.width=(f.r[2]*100)+'%'; d.style.height=(f.r[3]*100)+'%';
+      const lab = isMine ? (f.t==='sign' ? (f.label||'서명') : f.t==='date' ? '' : (f.label||'글 입력')) : `${others[f.sid]||''} ${f.t==='sign'?'서명':(f.label||'')}`.trim();
+      d.innerHTML=`<span class="lb">${esc(lab)}${isMine&&f.req&&f.t!=='date'?' *':''}</span>`;
+      if (isMine) d.addEventListener('click', ()=>openField(f));
+      if (!isMine) d.tabIndex=-1;
+      el.appendChild(d); paintField(f);
+    });
+  }
+  bindBar(); updProg();
+}
+function paintField(f){
+  const d=document.querySelector(`.fld[data-f="${f.id}"]`); if (!d || f.sid!==auth.sid) return;
+  const v = f.t==='date' ? todayKst() : vals[f.id];
+  d.classList.toggle('filled', filled(f));
+  d.querySelectorAll('img,.tv').forEach(x=>x.remove());
+  if (!v) return;
+  if (f.t==='sign'){ const im=new Image(); im.src=v; im.alt='서명'; d.appendChild(im); }
+  else { const s=document.createElement('span'); s.className='tv'; s.textContent=v; s.style.setProperty('--fs', Math.max(9, Math.min(16, d.clientHeight*0.62))+'px'); d.appendChild(s); }
+}
+function updProg(){ const n=needs(), done=n.filter(filled).length; $('#prog').innerHTML=`내 칸 <b>${done}/${n.length}</b>`; $('#submitBtn').disabled=!(done===n.length && $('#agree').checked); $('#nextBtn').hidden=(done===n.length); }
+function bindBar(){
+  if (bindBar.done) return; bindBar.done=true;
+  $('#agree').addEventListener('change', updProg);
+  $('#nextBtn').addEventListener('click', ()=>{ const f=needs().find(x=>!filled(x)); if (!f) return; const d=document.querySelector(`.fld[data-f="${f.id}"]`); d.scrollIntoView({behavior:'smooth', block:'center'}); d.classList.remove('flash'); void d.offsetWidth; d.classList.add('flash'); });
+  $('#submitBtn').addEventListener('click', submit);
+  $('#declineBtn').addEventListener('click', decline);
+}
+
+// ══════════════ 칸 채우기 ══════════════
+function modal(html){ const m=document.createElement('div'); m.className='modal'; m.innerHTML=`<div class="box" role="dialog" aria-modal="true">${html}</div>`; document.body.appendChild(m); m.addEventListener('click', e=>{ if (e.target===m) m.remove(); }); return m; }
+function openField(f){ if (f.t==='date') return; if (f.t==='text') return openText(f); openSign(f); }
+function openText(f){
+  const m=modal(`<h3>${esc(f.label||'글 입력')}</h3><input class="tin" id="tv" maxlength="200" value="${esc(vals[f.id]||'')}"><div class="row" style="margin-top:12px;justify-content:flex-end"><button class="btn" data-x>취소</button><button class="btn primary" data-ok>넣기</button></div>`);
+  const i=m.querySelector('#tv'); i.focus();
+  const ok=()=>{ vals[f.id]=i.value.trim(); paintField(f); updProg(); m.remove(); };
+  m.querySelector('[data-ok]').addEventListener('click', ok); m.querySelector('[data-x]').addEventListener('click', ()=>m.remove());
+  i.addEventListener('keydown', e=>{ if (e.key==='Enter') ok(); if (e.key==='Escape') m.remove(); });
+}
+function openSign(f){
+  const sameN=mine().filter(x=>x.t==='sign').length;
+  const m=modal(`<h3>서명하기</h3>
+    <div class="seg"><button class="btn" data-mode="draw">손으로 그리기</button><button class="btn" data-mode="name">이름으로 쓰기</button><button class="btn" data-mode="img">도장 그림 올리기</button><input type="file" accept="image/*" id="simg" hidden></div>
+    <canvas class="pad" id="pad"></canvas><div class="padhint" id="padHint">네모 안에 손가락이나 마우스로 서명해 주세요.</div>
+    ${sameN>1?`<label style="display:flex;gap:8px;align-items:center;font-size:14px;margin:0 0 10px"><input type="checkbox" id="same" checked style="width:18px;height:18px">내 서명 칸 ${sameN}곳에 모두 같은 서명 넣기</label>`:''}
+    <div class="row" style="justify-content:flex-end"><button class="btn link" data-clear>지우기</button><span style="flex:1"></span><button class="btn" data-x>취소</button><button class="btn primary" data-ok>넣기</button></div>`);
+  const cv=m.querySelector('#pad'); const dpr=Math.min(window.devicePixelRatio||1, 3);
+  const W=cv.clientWidth, Hh=cv.clientHeight; cv.width=Math.round(W*dpr); cv.height=Math.round(Hh*dpr);
+  const ctx=cv.getContext('2d'); ctx.scale(dpr, dpr); ctx.lineCap='round'; ctx.lineJoin='round'; ctx.strokeStyle='#111'; ctx.fillStyle='#111';
+  let ink=false, box=null, down=null, last=null;
+  const grow=(x,y,pad)=>{ box = box ? {x0:Math.min(box.x0,x-pad), y0:Math.min(box.y0,y-pad), x1:Math.max(box.x1,x+pad), y1:Math.max(box.y1,y+pad)} : {x0:x-pad,y0:y-pad,x1:x+pad,y1:y+pad}; };
+  const clear=()=>{ ctx.clearRect(0,0,W,Hh); ink=false; box=null; };
+  const pos=e=>{ const r=cv.getBoundingClientRect(); return [e.clientX-r.left, e.clientY-r.top]; };
+  cv.addEventListener('pointerdown', e=>{ e.preventDefault(); cv.setPointerCapture(e.pointerId); down=e.pointerId; last=pos(e); ctx.lineWidth=2.6; ctx.beginPath(); ctx.arc(last[0], last[1], 1.3, 0, Math.PI*2); ctx.fill(); grow(last[0], last[1], 3); ink=true; });
+  cv.addEventListener('pointermove', e=>{ if (down!==e.pointerId) return; const p=pos(e); const mid=[(last[0]+p[0])/2, (last[1]+p[1])/2]; ctx.lineWidth=2.6; ctx.beginPath(); ctx.moveTo(last[0], last[1]); ctx.quadraticCurveTo(last[0], last[1], mid[0], mid[1]); ctx.lineTo(p[0], p[1]); ctx.stroke(); last=p; grow(p[0], p[1], 3); });
+  const up=e=>{ if (down===e.pointerId) down=null; }; cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
+  const hint=m.querySelector('#padHint');
+  m.querySelector('[data-mode="draw"]').addEventListener('click', ()=>{ clear(); hint.textContent='네모 안에 손가락이나 마우스로 서명해 주세요.'; });
+  m.querySelector('[data-mode="name"]').addEventListener('click', ()=>{ clear(); const nm=info.name||''; let fs=64; ctx.font=`600 ${fs}px ${getComputedStyle(document.body).getPropertyValue('--serif')}`; while (ctx.measureText(nm).width>W-40 && fs>20){ fs-=4; ctx.font=`600 ${fs}px ${getComputedStyle(document.body).getPropertyValue('--serif')}`; }
+    ctx.textBaseline='middle'; ctx.textAlign='center'; ctx.fillText(nm, W/2, Hh/2); const tw=ctx.measureText(nm).width; box={x0:W/2-tw/2-6, y0:Hh/2-fs*0.7, x1:W/2+tw/2+6, y1:Hh/2+fs*0.7}; ink=true; hint.textContent='이름을 글자로 넣었습니다. 손으로 그리려면 「손으로 그리기」를 누르세요.'; });
+  const fi=m.querySelector('#simg'); m.querySelector('[data-mode="img"]').addEventListener('click', ()=>fi.click());
+  fi.addEventListener('change', async ()=>{ const file=fi.files[0]; if (!file) return; const url=URL.createObjectURL(file); const im=new Image(); im.src=url; try { await im.decode(); } catch(e){ hint.textContent='그림을 읽지 못했습니다.'; return; }
+    clear(); const s=Math.min((W-20)/im.width, (Hh-20)/im.height, 1); const w=im.width*s, h=im.height*s, x=(W-w)/2, y=(Hh-h)/2; ctx.drawImage(im, x, y, w, h); URL.revokeObjectURL(url);
+    const id=ctx.getImageData(0,0,cv.width,cv.height); const a=id.data; for (let i=0;i<a.length;i+=4){ if (a[i]>232 && a[i+1]>232 && a[i+2]>232) a[i+3]=0; } ctx.putImageData(id, 0, 0);   // 흰 바탕은 비친다
+    box={x0:x, y0:y, x1:x+w, y1:y+h}; ink=true; hint.textContent='도장 그림을 넣었습니다. 흰 바탕은 투명하게 바꿨습니다.'; });
+  m.querySelector('[data-clear]').addEventListener('click', clear);
+  m.querySelector('[data-x]').addEventListener('click', ()=>m.remove());
+  m.querySelector('[data-ok]').addEventListener('click', ()=>{
+    if (!ink || !box){ hint.textContent='먼저 서명해 주세요.'; hint.style.color='var(--del)'; return; }
+    const x0=Math.max(0, box.x0), y0=Math.max(0, box.y0), x1=Math.min(W, box.x1), y1=Math.min(Hh, box.y1);
+    let url=''; for (const maxH of [200, 150, 110, 80]){ const s=Math.min(1, maxH/((y1-y0)*dpr), 600/((x1-x0)*dpr)); const o=document.createElement('canvas'); o.width=Math.max(1, Math.round((x1-x0)*dpr*s)); o.height=Math.max(1, Math.round((y1-y0)*dpr*s));
+      o.getContext('2d').drawImage(cv, x0*dpr, y0*dpr, (x1-x0)*dpr, (y1-y0)*dpr, 0, 0, o.width, o.height); url=o.toDataURL('image/png'); if (url.length<45000) break; }
+    if (url.length>=45000){ hint.textContent='서명 그림이 너무 복잡합니다. 지우고 조금 단순하게 다시 그려 주세요.'; return; }
+    const same=m.querySelector('#same'); const targets = (same && same.checked) ? mine().filter(x=>x.t==='sign') : [f];
+    targets.forEach(t=>{ vals[t.id]=url; paintField(t); }); updProg(); m.remove();
+  });
+}
+
+// ══════════════ 마치기, 거절 ══════════════
+async function submit(){
+  const b=$('#submitBtn'), mm=$('#barMsg'); if (!$('#agree').checked){ mm.className='msg err'; mm.textContent=ERR.no_agree; return; }
+  b.disabled=true; mm.className='msg'; mm.textContent='서명을 보내는 중…';
+  const out={}; mine().forEach(f=>{ if (f.t!=='date' && vals[f.id]) out[f.id]=vals[f.id]; });
+  const r=await call('sign', {tok:auth.tok, agree:true, hash:auth.docHash, values:out});
+  if (!r.ok){ b.disabled=false; mm.className='msg err'; mm.textContent=r.msg||errText(r.err);
+    if (r.err==='need_verify' || r.err==='verify_expired'){ mm.textContent+=' 아래 「다시 인증」을 누르면 넣은 서명은 그대로 둔 채 인증만 다시 합니다.'; reverify(); } return; }
+  show(`<div class="card"><div class="done">✍️</div><h2 style="text-align:center">서명을 마쳤습니다</h2><p style="text-align:center">${r.all?'모든 분이 서명했습니다. 보낸 분이 완료본을 만들면 메일로 받습니다.':'다른 분도 서명하면 완료본을 메일로 보내 드립니다.'}</p><div class="info">「${esc(info.title)}」 · ${esc(info.from)}<br>받을 메일: ${esc(info.email)}</div><div class="hash">계약서 지문(SHA-256) ${esc(auth.docHash)}</div></div>`);
+}
+function reverify(){ const mm=$('#barMsg'); if (mm.querySelector('button')) return; const b=document.createElement('button'); b.className='btn small'; b.textContent='다시 인증'; b.style.marginLeft='8px';
+  b.addEventListener('click', ()=>{ const keep=vals; const keepBytes=pdfBytes; renderIntro(); pdfBytes=keepBytes; vals=keep; }); mm.appendChild(b); }
+function decline(){
+  const m=modal(`<h3>서명 거절</h3><p style="margin:0 0 8px;font-size:14px">거절하면 이 요청에는 더 서명할 수 없고, 보낸 분께 알림이 갑니다. 고칠 곳이 있으면 적어 주세요.</p><textarea class="tin" id="why" maxlength="500" placeholder="까닭(선택)"></textarea><div class="row" style="margin-top:12px;justify-content:flex-end"><button class="btn" data-x>취소</button><button class="btn danger" data-ok>거절하기</button></div><div class="msg" id="dm"></div>`);
+  m.querySelector('[data-x]').addEventListener('click', ()=>m.remove());
+  m.querySelector('[data-ok]').addEventListener('click', async e=>{ e.currentTarget.disabled=true; const r=await call('decline', {tok:auth.tok, reason:m.querySelector('#why').value});
+    if (!r.ok){ e.currentTarget.disabled=false; const d=m.querySelector('#dm'); d.className='msg err'; d.textContent=r.msg||errText(r.err); return; }
+    m.remove(); show(`<div class="card"><h2>서명을 거절했습니다</h2><p>보낸 분께 알렸습니다.</p><div class="info">「${esc(info.title)}」 · ${esc(info.from)}</div></div>`); });
+}
+window.addEventListener('beforeunload', e=>{ if (!$('#bar').hidden && Object.keys(vals).length){ e.preventDefault(); e.returnValue=''; } });
+boot().catch(e=>fail((e&&e.message)||String(e)));
+})();
+</script>
+</body>
+</html>
